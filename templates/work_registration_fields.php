@@ -6,45 +6,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 global $wpdb;
 
-$project_value      = '';
 $subscription_value = '';
 
-$extra_select = ', NULL AS customer_name';
-$extra_join   = '';
+/**
+ * Project select.
+ *
+ * @link https://github.com/pronamic/orbis.pronamic.nl/issues/155
+ */
+$project_select = null;
 
-if ( class_exists( \Pronamic\Orbis\Contacts\ContactsTable::class ) ) {
-	$contacts_table = \Pronamic\Orbis\Contacts\ContactsTable::get_table_name();
-
-	$extra_select = ', customer.name AS customer_name';
-	$extra_join  .= " LEFT JOIN $contacts_table AS customer ON project.customer_id = customer.id";
+if ( class_exists( \Pronamic\Orbis\Projects\ProjectSelect::class ) ) {
+	$project_select = \Pronamic\Orbis\Projects\ProjectSelect::get_data( (int) $entry->project_id );
 }
 
-$project_query = "
-	SELECT
-		project.name AS project_name,
-		project.number_seconds AS project_time
-		$extra_select
-	FROM
-		$wpdb->orbis_projects AS project
-		$extra_join
-	WHERE
-		project.finished = 0
-			AND
-		project.id = %s
-";
+$project_complete = '';
 
-$project_query = $wpdb->prepare( $project_query, $entry->project_id );
-
-$project = $wpdb->get_row( $project_query );
-
-if ( $project ) {
-	$project_value = sprintf(
-		'%s. %s - %s ( %s )',
-		$entry->project_id,
-		$project->customer_name,
-		$project->project_name,
-		orbis_time( $project->project_time )
-	);
+if ( null !== $project_select ) {
+	$project_complete = $project_select['complete'] ? 'true' : 'false';
 }
 
 if ( property_exists( $wpdb, 'orbis_subscriptions' ) ) {
@@ -110,10 +88,16 @@ if ( property_exists( $wpdb, 'orbis_subscriptions' ) ) {
 			<div <?php orbis_field_class( [ 'mb-3' ], 'orbis_registration_project_id' ); ?>>
 				<label class="form-label"><?php _e( 'Project', 'orbis-timesheets' ); ?></label>
 
-				<select name="orbis_registration_project_id" class="custom-select orbis-id-control orbis-project-id-control select-form-control" data-placeholder="<?php esc_attr_e( 'Select project…', 'orbis-timesheets' ); ?>" tabindex="<?php echo esc_attr( $tabindex++ ); ?>" autofocus>
-					<option selected="selected" value="<?php echo esc_attr( $entry->project_id ); ?>">
-						<?php echo esc_attr( $project_value ); ?>
-					</option>
+				<select name="orbis_registration_project_id" class="custom-select orbis-id-control orbis-project-id-control select-form-control" data-placeholder="<?php esc_attr_e( 'Select project…', 'orbis-timesheets' ); ?>" data-orbis-complete="<?php echo esc_attr( $project_complete ); ?>"tabindex="<?php echo esc_attr( $tabindex++ ); ?>" autofocus>
+					<?php if ( null !== $project_select ) : ?>
+
+						<?php \Pronamic\Orbis\Projects\ProjectSelect::render_options( $project_select, (int) $entry->project_id ); ?>
+
+					<?php else : ?>
+
+						<option selected="selected" value="<?php echo esc_attr( $entry->project_id ); ?>"><?php echo esc_html( $entry->project_id ); ?></option>
+
+					<?php endif; ?>
 				</select>
 
 			</div>
