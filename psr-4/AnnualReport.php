@@ -73,36 +73,19 @@ final class AnnualReport {
 
 		$weeks = new DatePeriod( $start_date, new DateInterval( 'P1W' ), $end_date );
 
-		$week_days = [
-			0 => (object) [
-				'label'       => '',
-				'day_of_week' => 0,
-			],
-			1 => (object) [
-				'label'       => 'ma',
-				'day_of_week' => 1,
-			],
-			2 => (object) [
-				'label'       => '',
-				'day_of_week' => 2,
-			],
-			3 => (object) [
-				'label'       => 'wo',
-				'day_of_week' => 3,
-			],
-			4 => (object) [
-				'label'       => '',
-				'day_of_week' => 4,
-			],
-			5 => (object) [
-				'label'       => 'vr',
-				'day_of_week' => 5,
-			],
-			6 => (object) [
-				'label'       => '',
-				'day_of_week' => 6,
-			],
-		];
+		/**
+		 * Week days, Monday to Sunday (ISO-8601), with labels on Monday, Wednesday and Friday.
+		 */
+		$week_days = [];
+
+		$monday = new DateTimeImmutable( 'monday this week', \wp_timezone() );
+
+		foreach ( \range( 1, 7 ) as $day_of_week ) {
+			$week_days[ $day_of_week ] = (object) [
+				'label'       => \in_array( $day_of_week, [ 1, 3, 5 ], true ) ? \wp_date( 'D', $monday->modify( '+' . ( $day_of_week - 1 ) . ' days' )->getTimestamp() ) : '',
+				'day_of_week' => $day_of_week,
+			];
+		}
 
 		/**
 		 * Schedule.

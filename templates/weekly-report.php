@@ -382,4 +382,6 @@ if ( null !== $billability_report && null !== $billability_report->total_seconds
 
 <?php
 
+require __DIR__ . '/time-tracking-annual-overview-script.php';
+
 get_footer();

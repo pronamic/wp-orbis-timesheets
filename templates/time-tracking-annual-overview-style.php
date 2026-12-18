@@ -1,33 +1,87 @@
 <?php
+/**
+ * Annual overview style
+ *
+ * @author    Pronamic <info@pronamic.eu>
+ * @copyright 2005-2026 Pronamic
+ * @license   GPL-2.0-or-later
+ * @package   Pronamic\Orbis\Timesheets
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 ?>
-<style type="text/css">
-	body {
-		font-family: sans-serif;
-	}
-
+<style>
 	.orbis-timesheet-table {
 		border-collapse: separate;
-		border-spacing: 5px;
+		border-spacing: 3px;
+		font-size: 0.6875rem;
+		line-height: 1;
+	}
+
+	.orbis-timesheet-table th {
+		color: var( --bs-secondary-color );
+		font-weight: normal;
+		padding: 0;
+		white-space: nowrap;
+	}
+
+	.orbis-timesheet-table thead th {
+		height: 1rem;
+		text-align: left;
+		vertical-align: bottom;
+	}
+
+	.orbis-timesheet-month {
+		position: relative;
+	}
+
+	.orbis-timesheet-month span {
+		bottom: 0;
+		left: 0;
+		position: absolute;
+	}
+
+	.orbis-timesheet-table tbody th,
+	.orbis-timesheet-table tfoot th {
+		padding-right: 0.25rem;
+		text-align: right;
 	}
 
 	.orbis-timesheet-table td {
-		text-align: center;
+		padding: 0;
+	}
+
+	.orbis-timesheet-table tfoot td,
+	.orbis-timesheet-table tfoot th {
+		padding-top: 0.375rem;
 	}
 
 	.orbis-timesheet-day {
-		background: rgb( 235, 237, 240 );
-
-		border: 1px solid rgba( 27, 31, 35, 0.06 );
-
+		background-color: var( --bs-tertiary-bg );
+		border: 1px solid var( --bs-border-color-translucent );
+		border-radius: 3px;
 		display: block;
+		height: 14px;
+		width: 14px;
+	}
 
-		width: 20px;
-		height: 20px;
+	a.orbis-timesheet-day:hover,
+	a.orbis-timesheet-day:focus-visible {
+		outline: 2px solid var( --bs-primary );
+		outline-offset: 1px;
+	}
+
+	.orbis-timesheet-day-today {
+		outline: 2px solid var( --bs-emphasis-color );
+		outline-offset: 1px;
+	}
+
+	.orbis-timesheet-day-selected {
+		outline: 2px solid var( --bs-primary );
+		outline-offset: 1px;
 	}
 
 	/**
@@ -35,24 +89,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 *
 	 * @link https://www.schemecolor.com/red-orange-green-gradient.php
 	 */
-	.orbis-timesheet-level-0 {
-
-	}
-
 	.orbis-timesheet-level-4 {
-		background-color: #FAB733;
+		background-color: #fab733;
 	}
 
 	.orbis-timesheet-level-5 {
-		background-color: #ACB334;
+		background-color: #acb334;
 	}
 
 	.orbis-timesheet-level-6 {
-		background-color: #69B34C;
+		background-color: #69b34c;
 	}
 
 	.orbis-timesheet-level-holiday {
-		border-color: Red;
+		border: 2px solid var( --bs-danger );
 	}
-
 </style>

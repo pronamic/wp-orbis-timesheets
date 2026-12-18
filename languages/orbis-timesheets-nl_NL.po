@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orbis Timesheets\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-timesheets\n"
-"POT-Creation-Date: 2026-12-18T09:47:23+00:00\n"
+"POT-Creation-Date: 2026-12-18T10:00:56+00:00\n"
 "PO-Revision-Date: 2026-12-18T09:33:01+00:00\n"
 "Last-Translator: Remco Tolsma <info@remcotolsma.nl>\n"
 "Language-Team: Pronamic <info@pronamic.nl>\n"
@@ -80,7 +80,6 @@ msgstr "Beschrijving"
 #: admin/page-timesheets.php:99 templates/monthly-report.php:168
 #: templates/monthly-report.php:216 templates/project-timesheet.php:59
 #: templates/subscription-timesheet.php:241
-#: templates/time-tracking-annual-overview.php:36
 #: templates/timesheets_overview.php:305
 msgid "Date"
 msgstr "Datum"
@@ -280,7 +279,6 @@ msgstr "Periode"
 
 #: templates/contacts-top.php:89 templates/monthly-report.php:191
 #: templates/projects-top.php:99 templates/subscriptions-top.php:105
-#: templates/time-tracking-annual-overview.php:41
 #: templates/weekly-report.php:262
 msgid "Filter"
 msgstr "Filteren"
@@ -291,11 +289,13 @@ msgid "Contact"
 msgstr "Contact"
 
 #: templates/monthly-report.php:27
+#: templates/time-tracking-annual-overview.php:27
 msgid "Failed to parse date."
 msgstr "Datum kon niet worden verwerkt."
 
-#: templates/monthly-report.php:156 templates/weekly-overview.php:110
-#: templates/weekly-report.php:225
+#: templates/monthly-report.php:156
+#: templates/time-tracking-annual-overview.php:84
+#: templates/weekly-overview.php:110 templates/weekly-report.php:225
 msgid "Date navigation"
 msgstr "Datumnavigatie"
 
@@ -389,6 +389,59 @@ msgstr "Product"
 #: templates/work_registration_fields.php:116
 msgid "Subscription"
 msgstr "Abonnement"
+
+#: templates/time-tracking-annual-overview-table.php:90
+#: templates/time-tracking-annual-overview.php:64
+msgid "Holiday"
+msgstr "Vrije dag"
+
+#. translators: 1: Week number, 2: Registered time, 3: Scheduled time.
+#: templates/time-tracking-annual-overview-table.php:127
+#, php-format
+msgid "Week %1$s · %2$s / %3$s"
+msgstr "Week %1$s · %2$s / %3$s"
+
+#: templates/time-tracking-annual-overview.php:48
+msgid "Less than 50% of the schedule"
+msgstr "Minder dan 50% van het rooster"
+
+#: templates/time-tracking-annual-overview.php:52
+msgid "50% or more"
+msgstr "50% of meer"
+
+#: templates/time-tracking-annual-overview.php:56
+msgid "75% or more"
+msgstr "75% of meer"
+
+#: templates/time-tracking-annual-overview.php:60
+msgid "100% or more"
+msgstr "100% of meer"
+
+#. translators: %s: Year.
+#: templates/time-tracking-annual-overview.php:77
+#, php-format
+msgid "Annual overview %s"
+msgstr "Jaaroverzicht %s"
+
+#: templates/time-tracking-annual-overview.php:85
+#: templates/time-tracking-annual-overview.php:87
+msgid "Previous year"
+msgstr "Vorig jaar"
+
+#: templates/time-tracking-annual-overview.php:89
+msgid "This year"
+msgstr "Dit jaar"
+
+#: templates/time-tracking-annual-overview.php:90
+#: templates/time-tracking-annual-overview.php:92
+msgid "Next year"
+msgstr "Volgend jaar"
+
+#. translators: 1: Registered time, 2: Scheduled time.
+#: templates/time-tracking-annual-overview.php:125
+#, php-format
+msgid "%1$s registered of %2$s scheduled to date"
+msgstr "%1$s geregistreerd van %2$s ingeroosterd tot nu"
 
 #: templates/timesheets_edit.php:18
 msgid "Edit registration"

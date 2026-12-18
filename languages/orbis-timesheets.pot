@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T09:47:23+00:00\n"
+"POT-Creation-Date: 2026-12-18T10:00:56+00:00\n"
 "Project-Id-Version: Orbis Timesheets 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-timesheets\n"
 "X-Domain: orbis-timesheets\n"
@@ -85,7 +85,6 @@ msgstr ""
 #: templates/monthly-report.php:216
 #: templates/project-timesheet.php:59
 #: templates/subscription-timesheet.php:241
-#: templates/time-tracking-annual-overview.php:36
 #: templates/timesheets_overview.php:305
 msgid "Date"
 msgstr ""
@@ -305,7 +304,6 @@ msgstr ""
 #: templates/monthly-report.php:191
 #: templates/projects-top.php:99
 #: templates/subscriptions-top.php:105
-#: templates/time-tracking-annual-overview.php:41
 #: templates/weekly-report.php:262
 msgid "Filter"
 msgstr ""
@@ -318,10 +316,12 @@ msgid "Contact"
 msgstr ""
 
 #: templates/monthly-report.php:27
+#: templates/time-tracking-annual-overview.php:27
 msgid "Failed to parse date."
 msgstr ""
 
 #: templates/monthly-report.php:156
+#: templates/time-tracking-annual-overview.php:84
 #: templates/weekly-overview.php:110
 #: templates/weekly-report.php:225
 msgid "Date navigation"
@@ -427,6 +427,59 @@ msgstr ""
 #: templates/subscriptions-top.php:115
 #: templates/work_registration_fields.php:116
 msgid "Subscription"
+msgstr ""
+
+#: templates/time-tracking-annual-overview-table.php:90
+#: templates/time-tracking-annual-overview.php:64
+msgid "Holiday"
+msgstr ""
+
+#. translators: 1: Week number, 2: Registered time, 3: Scheduled time.
+#: templates/time-tracking-annual-overview-table.php:127
+#, php-format
+msgid "Week %1$s · %2$s / %3$s"
+msgstr ""
+
+#: templates/time-tracking-annual-overview.php:48
+msgid "Less than 50% of the schedule"
+msgstr ""
+
+#: templates/time-tracking-annual-overview.php:52
+msgid "50% or more"
+msgstr ""
+
+#: templates/time-tracking-annual-overview.php:56
+msgid "75% or more"
+msgstr ""
+
+#: templates/time-tracking-annual-overview.php:60
+msgid "100% or more"
+msgstr ""
+
+#. translators: %s: Year.
+#: templates/time-tracking-annual-overview.php:77
+#, php-format
+msgid "Annual overview %s"
+msgstr ""
+
+#: templates/time-tracking-annual-overview.php:85
+#: templates/time-tracking-annual-overview.php:87
+msgid "Previous year"
+msgstr ""
+
+#: templates/time-tracking-annual-overview.php:89
+msgid "This year"
+msgstr ""
+
+#: templates/time-tracking-annual-overview.php:90
+#: templates/time-tracking-annual-overview.php:92
+msgid "Next year"
+msgstr ""
+
+#. translators: 1: Registered time, 2: Scheduled time.
+#: templates/time-tracking-annual-overview.php:125
+#, php-format
+msgid "%1$s registered of %2$s scheduled to date"
 msgstr ""
 
 #: templates/timesheets_edit.php:18
