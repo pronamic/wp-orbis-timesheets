@@ -5,31 +5,20 @@
  * @package Pronamic\Orbis\Timesheets
  */
 
+declare(strict_types=1);
+
 namespace Pronamic\Orbis\Timesheets;
 
 /**
  * Template controller class
  */
-class TemplateController {
-	/**
-	 * Construct template controller.
-	 * 
-	 * @param Plugin $plugin Plugin.
-	 */
-	public function __construct(
-		/**
-		 * Plugin.
-		 */
-		private $plugin
-	) {
-	}
-
+final class TemplateController {
 	/**
 	 * Setup.
-	 * 
+	 *
 	 * @return void
 	 */
-	public function setup() {
+	public function setup(): void {
 		\add_filter( 'template_include', $this->template_include( ... ) );
 
 		\add_filter( 'get_the_archive_title', $this->get_the_archive_title( ... ) );
@@ -37,15 +26,22 @@ class TemplateController {
 		\add_filter( 'orbis_project_sections', $this->orbis_project_sections( ... ) );
 
 		\add_action( 'orbis_after_main_content', $this->maybe_include_subscription_timesheet( ... ) );
+
+		// @see https://github.com/WordPress/WordPress/blob/4.6.1/wp-includes/default-filters.php#L153-L158
+		\add_filter( 'orbis_timesheets_entry_description', 'wptexturize' );
+		\add_filter( 'orbis_timesheets_entry_description', 'convert_chars' );
+		\add_filter( 'orbis_timesheets_entry_description', 'make_clickable', 9 );
+		\add_filter( 'orbis_timesheets_entry_description', 'force_balance_tags', 25 );
+		\add_filter( 'orbis_timesheets_entry_description', 'convert_smilies', 20 );
 	}
 
 	/**
 	 * Template include.
-	 * 
+	 *
 	 * @param string $template Template.
 	 * @return string
 	 */
-	public function template_include( $template ) {
+	private function template_include( $template ) {
 		$route = \get_query_var( 'orbis_timesheets_route', null );
 
 		if ( null === $route ) {
@@ -67,12 +63,12 @@ class TemplateController {
 
 	/**
 	 * Get the archive title.
-	 * 
+	 *
 	 * @link https://developer.wordpress.org/reference/functions/get_the_archive_title/
 	 * @param string $title Title.
 	 * @return string
 	 */
-	public function get_the_archive_title( $title ) {
+	private function get_the_archive_title( $title ) {
 		$route = \get_query_var( 'orbis_timesheets_route', null );
 
 		if ( null === $route ) {
@@ -86,7 +82,7 @@ class TemplateController {
 
 	/**
 	 * Template include register.
-	 * 
+	 *
 	 * @param string $template Template.
 	 * @return string
 	 */
@@ -98,7 +94,7 @@ class TemplateController {
 
 	/**
 	 * Template include annual overview.
-	 * 
+	 *
 	 * @param string $template Template.
 	 * @return string
 	 */
@@ -110,7 +106,7 @@ class TemplateController {
 
 	/**
 	 * Template include weekly overview.
-	 * 
+	 *
 	 * @param string $template Template.
 	 * @return string
 	 */
@@ -122,7 +118,7 @@ class TemplateController {
 
 	/**
 	 * Template include weekly report.
-	 * 
+	 *
 	 * @param string $template Template.
 	 * @return string
 	 */
@@ -134,7 +130,7 @@ class TemplateController {
 
 	/**
 	 * Template include monthly report.
-	 * 
+	 *
 	 * @param string $template Template.
 	 * @return string
 	 */
@@ -146,7 +142,7 @@ class TemplateController {
 
 	/**
 	 * Template include projects top.
-	 * 
+	 *
 	 * @param string $template Template.
 	 * @return string
 	 */
@@ -158,7 +154,7 @@ class TemplateController {
 
 	/**
 	 * Template include subscriptions top.
-	 * 
+	 *
 	 * @param string $template Template.
 	 * @return string
 	 */
@@ -170,7 +166,7 @@ class TemplateController {
 
 	/**
 	 * Template include contacts top.
-	 * 
+	 *
 	 * @param string $template Template.
 	 * @return string
 	 */
@@ -186,19 +182,19 @@ class TemplateController {
 
 	/**
 	 * Orbis project sections.
-	 * 
+	 *
 	 * @param array $sections Sections.
 	 * @return array
 	 */
-	public function orbis_project_sections( $sections ) {
+	private function orbis_project_sections( $sections ) {
 		\array_unshift(
 			$sections,
 			[
 				'id'       => 'timesheet',
 				'slug'     => \__( 'timesheet', 'orbis-timesheets' ),
 				'name'     => \__( 'Timesheet', 'orbis-timesheets' ),
-				'callback' => [ $this, 'render_project_timesheet' ],
-			] 
+				'callback' => $this->render_project_timesheet( ... ),
+			]
 		);
 
 		$sections[] = [
@@ -233,19 +229,19 @@ class TemplateController {
 
 	/**
 	 * Render project timesheet.
-	 * 
+	 *
 	 * @return void
 	 */
-	public function render_project_timesheet() {
+	private function render_project_timesheet() {
 		include __DIR__ . '/../templates/project-timesheet.php';
 	}
 
 	/**
 	 * Maybe include subscription timesheet.
-	 * 
+	 *
 	 * @return void
 	 */
-	public function maybe_include_subscription_timesheet() {
+	private function maybe_include_subscription_timesheet() {
 		global $wpdb;
 
 		if ( ! \is_singular( 'orbis_subscription' ) ) {

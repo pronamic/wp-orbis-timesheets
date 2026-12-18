@@ -124,11 +124,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 						$links = [];
 
 						if ( ! empty( $registration->contact_post_id ) ) {
-							$links[] = sprintf( '<a href="%s">%s</a>', esc_attr( orbis_post_link( $registration->contact_post_id ) ), esc_html( $registration->contact_name ) );
+							$links[] = sprintf( '<a href="%s">%s</a>', esc_attr( get_permalink( $registration->contact_post_id ) ), esc_html( $registration->contact_name ) );
 						}
 
 						if ( ! empty( $registration->project_post_id ) ) {
-							$links[] = sprintf( '<a href="%s">%s</a>', esc_attr( orbis_post_link( $registration->project_post_id ) ), esc_html( $registration->project_name ) );
+							$links[] = sprintf( '<a href="%s">%s</a>', esc_attr( get_permalink( $registration->project_post_id ) ), esc_html( $registration->project_name ) );
 						}
 
 						echo implode( ' - ', $links );

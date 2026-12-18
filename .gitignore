@@ -8,3 +8,6 @@
 
 # Composer
 /vendor/
+
+# Composer packages
+/packages/

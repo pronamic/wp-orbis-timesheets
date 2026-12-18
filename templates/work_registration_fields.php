@@ -6,6 +6,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 global $wpdb;
 
+$registration_form = \Pronamic\Orbis\Timesheets\Plugin::instance()->registration_form;
+
+$registration_errors = $registration_form->get_errors();
+
 $subscription_value = '';
 
 /**
@@ -50,13 +54,13 @@ if ( property_exists( $wpdb, 'orbis_subscriptions' ) ) {
 
 ?>
 
-<?php if ( ! empty( $orbis_errors ) ) : ?>
+<?php if ( ! empty( $registration_errors ) ) : ?>
 
 	<div class="alert alert-danger">
 		<p>
 			<?php
 
-			echo implode( '<br />', array_filter( $orbis_errors ) );
+			echo implode( '<br />', array_filter( $registration_errors ) );
 
 			?>
 		</p>
@@ -73,7 +77,7 @@ if ( property_exists( $wpdb, 'orbis_subscriptions' ) ) {
 	<?php if ( false ) : ?>
 
 		<div class="col-md-6">
-			<div <?php orbis_field_class( [ 'mb-3' ], 'orbis_registration_contact_id' ); ?>>
+			<div <?php $registration_form->field_class( [ 'mb-3' ], 'orbis_registration_contact_id' ); ?>>
 				<label class="form-label"><?php _e( 'Contact', 'orbis-timesheets' ); ?></label>
 
 				<input class="form-control" placeholder="<?php esc_attr_e( 'Select contact…', 'orbis-timesheets' ); ?>" type="text" name="orbis_registration_contact_id" value="<?php echo esc_attr( $entry->contact_id ); ?>" class="orbis-id-control orbis-contact-id-control select-form-control" data-text="<?php echo esc_attr( $entry->contact_name ); ?>" tabindex="<?php echo esc_attr( $tabindex++ ); ?>" />
@@ -85,7 +89,7 @@ if ( property_exists( $wpdb, 'orbis_subscriptions' ) ) {
 	<?php if ( true ) : ?>
 
 		<div class="col-md-6">
-			<div <?php orbis_field_class( [ 'mb-3' ], 'orbis_registration_project_id' ); ?>>
+			<div <?php $registration_form->field_class( [ 'mb-3' ], 'orbis_registration_project_id' ); ?>>
 				<label class="form-label"><?php _e( 'Project', 'orbis-timesheets' ); ?></label>
 
 				<select name="orbis_registration_project_id" class="custom-select orbis-id-control orbis-project-id-control select-form-control" data-placeholder="<?php esc_attr_e( 'Select project…', 'orbis-timesheets' ); ?>" data-orbis-complete="<?php echo esc_attr( $project_complete ); ?>"tabindex="<?php echo esc_attr( $tabindex++ ); ?>" autofocus>
@@ -108,7 +112,7 @@ if ( property_exists( $wpdb, 'orbis_subscriptions' ) ) {
 	<?php if ( property_exists( $wpdb, 'orbis_subscriptions' ) ) : ?>
 
 		<div class="col-md-6">
-			<div <?php orbis_field_class( [ 'mb-3' ], 'orbis_registration_subscription_id' ); ?>>
+			<div <?php $registration_form->field_class( [ 'mb-3' ], 'orbis_registration_subscription_id' ); ?>>
 				<label class="form-label"><?php _e( 'Subscription', 'orbis-timesheets' ); ?></label>
 
 				<select name="orbis_registration_subscription_id" class="custom-select orbis-id-control orbis-subscription-id-control select-form-control" data-placeholder="<?php esc_attr_e( 'Select subscription…', 'orbis-timesheets' ); ?>" tabindex="<?php echo esc_attr( $tabindex++ ); ?>">
@@ -122,7 +126,7 @@ if ( property_exists( $wpdb, 'orbis_subscriptions' ) ) {
 	<?php endif; ?>
 
 	<div class="col-md-6">
-		<div <?php orbis_field_class( [ 'mb-3' ], 'orbis_registration_activity_id' ); ?>>
+		<div <?php $registration_form->field_class( [ 'mb-3' ], 'orbis_registration_activity_id' ); ?>>
 			<label class="form-label"><?php _e( 'Activity', 'orbis-timesheets' ); ?></label>
 
 			<select name="orbis_registration_activity_id" class="select2 select-form-control" tabindex="<?php echo esc_attr( $tabindex++ ); ?>" data-placeholder="<?php esc_attr_e( 'Select activity…', 'orbis-timesheets' ); ?>" data-allow-clear="true" />
@@ -146,7 +150,7 @@ if ( property_exists( $wpdb, 'orbis_subscriptions' ) ) {
 
 <div class="row">
 	<div class="col-md-6">
-		<div <?php orbis_field_class( [ 'mb-3' ], 'orbis_registration_description' ); ?>>
+		<div <?php $registration_form->field_class( [ 'mb-3' ], 'orbis_registration_description' ); ?>>
 			<label class="form-label"><?php _e( 'Description', 'orbis-timesheets' ); ?></label>
 
 			<textarea placeholder="<?php esc_attr_e( 'Work registration description', 'orbis-timesheets' ); ?>" name="orbis_registration_description" class="input-lg" cols="60" rows="5"  tabindex="<?php echo esc_attr( $tabindex++ ); ?>"><?php echo esc_textarea( $entry->description ); ?></textarea>
@@ -154,7 +158,7 @@ if ( property_exists( $wpdb, 'orbis_subscriptions' ) ) {
 	</div>
 
 	<div class="col-md-6">
-		<div <?php orbis_field_class( [ 'mb-3', 'clearfix' ], 'orbis_registration_time' ); ?>>
+		<div <?php $registration_form->field_class( [ 'mb-3', 'clearfix' ], 'orbis_registration_time' ); ?>>
 			<label class="form-label"><?php _e( 'Time', 'orbis-timesheets' ); ?></label>
 
 			<div class="row">

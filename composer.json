@@ -5,28 +5,48 @@
 	"type": "wordpress-plugin",
 	"autoload": {
 		"psr-4": {
-			"Pronamic\\Orbis\\Timesheets\\": "classes/"
+			"Pronamic\\Orbis\\Timesheets\\": "psr-4/"
 		}
 	},
 	"config": {
 		"allow-plugins": {
+			"automattic/jetpack-autoloader": true,
+			"composer/installers": true,
 			"dealerdirect/phpcodesniffer-composer-installer": true,
-			"automattic/jetpack-autoloader": true
+			"phpstan/extension-installer": true
 		},
-		"wp-slug": "orbis-timesheets"
+		"platform": {
+			"php": "8.2"
+		},
+		"platform-check": false,
+		"sort-packages": true
 	},
 	"require": {
 		"php": "^8.2",
 		"automattic/jetpack-autoloader": "^6.0",
+		"composer/installers": "^2.3",
 		"pronamic/wp-datetime": "^2.1",
 		"woocommerce/action-scheduler": "^4.2"
 	},
 	"require-dev": {
-		"pronamic/wp-coding-standards": "^2.1",
-		"wp-cli/dist-archive-command": "*",
-		"wp-cli/wp-cli-bundle": "*",
 		"deployer/deployer": "^7.5",
-		"rector/rector": "^2.6"
+		"phpstan/extension-installer": "^1.4",
+		"phpstan/phpstan": "^2.2",
+		"pronamic/wp-coding-standards": "^2.1",
+		"rector/rector": "^2.6",
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"wp-cli/dist-archive-command": "*",
+		"wp-cli/wp-cli-bundle": "*"
+	},
+	"extra": {
+		"installer-paths": {
+			"packages/{$vendor}/{$name}": [
+				"vendor:pronamic",
+				"vendor:solvebeam",
+				"woocommerce/action-scheduler"
+			]
+		},
+		"wp-slug": "orbis-timesheets"
 	},
 	"scripts": {
 		"build": [
@@ -50,9 +70,13 @@
 			"vendor/bin/wp i18n update-po ./languages/orbis-timesheets.pot"
 		],
 		"phpcs": "vendor/bin/phpcs",
+		"phpcbf": "vendor/bin/phpcbf",
+		"phpstan": "vendor/bin/phpstan analyse --memory-limit=-1",
+		"rector": "vendor/bin/rector process",
 		"qa": [
-			"@phpcs"
-		],
-		"rector": "vendor/bin/rector"
+			"@phpcs",
+			"@phpstan",
+			"vendor/bin/rector process --dry-run"
+		]
 	}
 }

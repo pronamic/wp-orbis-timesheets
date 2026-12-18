@@ -8,6 +8,8 @@
  * @package   Pronamic\Orbis\Timesheets
  */
 
+declare(strict_types=1);
+
 namespace Pronamic\Orbis\Timesheets;
 
 // phpcs:disable PHPCompatibility.Variables.ForbiddenThisUseContexts.OutsideObjectContext -- False positive, `$this` is valid in enum methods.
@@ -85,26 +87,25 @@ enum Billability: string {
 	 * @return array<int, object{billability: self, seconds: int}>
 	 */
 	public static function sum_seconds( iterable $items, string $seconds_field ): array {
-		$totals = [];
-
-		foreach ( self::cases() as $billability ) {
-			$totals[ $billability->value ] = (object) [
-				'billability' => $billability,
-				'seconds'     => 0,
-			];
-		}
+		$seconds = [];
 
 		foreach ( $items as $item ) {
 			$billability = self::from_value( $item->billability );
 
-			$totals[ $billability->value ]->seconds += (int) $item->$seconds_field;
+			$seconds[ $billability->value ] = ( $seconds[ $billability->value ] ?? 0 ) + (int) $item->$seconds_field;
 		}
 
-		return \array_values(
-			\array_filter(
-				$totals,
-				fn( $total ) => $total->seconds > 0
-			)
-		);
+		$totals = [];
+
+		foreach ( self::cases() as $billability ) {
+			if ( ( $seconds[ $billability->value ] ?? 0 ) > 0 ) {
+				$totals[] = (object) [
+					'billability' => $billability,
+					'seconds'     => $seconds[ $billability->value ],
+				];
+			}
+		}
+
+		return $totals;
 	}
 }

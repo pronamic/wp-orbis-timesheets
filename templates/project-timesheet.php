@@ -80,7 +80,7 @@ if ( $registrations ) : ?>
 						<?php echo $registration->activity_name; ?>
 					</td>
 					<td>
-						<?php orbis_timesheets_the_entry_description( $registration->description ); ?>
+						<?php echo wp_kses_post( apply_filters( 'orbis_timesheets_entry_description', $registration->description ) ); ?>
 					</td>
 					<td>
 						<?php echo orbis_time( $registration->number_seconds ); ?>

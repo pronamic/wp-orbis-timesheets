@@ -1,0 +1,48 @@
+<?php
+/**
+ * Orbis stubs
+ *
+ * Declares the Orbis and Orbis Projects functions and classes this plugin
+ * depends on, but that are not installed through Composer.
+ *
+ * @link https://github.com/pronamic/wp-orbis
+ * @link https://github.com/pronamic/wp-orbis-projects
+ */
+
+namespace {
+	/**
+	 * Format a number of seconds as time.
+	 *
+	 * @param int|string|float|null $seconds Seconds.
+	 * @param string                $format  Format.
+	 * @return string|false
+	 */
+	function orbis_time( $seconds, $format = 'HH:MM' ) {}
+
+	/**
+	 * Filter a time input variable.
+	 *
+	 * @param int    $type          One of `INPUT_GET`, `INPUT_POST`, etc.
+	 * @param string $variable_name Name of the input variable.
+	 * @return int
+	 */
+	function orbis_filter_time_input( $type, $variable_name ) {}
+}
+
+namespace Pronamic\Orbis\Projects {
+	class Project {
+		/**
+		 * Construct project.
+		 *
+		 * @param int|\WP_Post|null $post Post.
+		 */
+		public function __construct( $post = null ) {}
+
+		/**
+		 * Get registered time.
+		 *
+		 * @return int|string|false
+		 */
+		public function get_registered_seconds() {}
+	}
+}

@@ -15,7 +15,9 @@ use Rector\Config\RectorConfig;
 return RectorConfig::configure()
 	->withPaths(
 		[
-			__DIR__ . '/classes',
+			__DIR__ . '/psr-4',
+			__DIR__ . '/functions.php',
+			__DIR__ . '/orbis-timesheets.php',
 		]
 	)
 	->withPhpSets()

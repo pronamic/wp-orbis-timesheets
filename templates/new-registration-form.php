@@ -4,14 +4,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Errors
-global $orbis_errors;
-
 // Inputs
-$entry = orbis_timesheets_get_entry_from_input();
+$entry = \Pronamic\Orbis\Timesheets\Plugin::instance()->registration_form->get_entry_from_input();
 
 if ( filter_has_var( INPUT_GET, 'date' ) ) {
-	$date_string = orbis_timesheets_filter_text_input( INPUT_GET, 'date' );
+	$date_string = \Pronamic\Orbis\Timesheets\Input::text( INPUT_GET, 'date' );
 
 	if ( ! empty( $date_string ) ) {
 		$date = new DateTime( $date_string );

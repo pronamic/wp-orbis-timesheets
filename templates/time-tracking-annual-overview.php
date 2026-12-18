@@ -22,7 +22,7 @@ if ( \array_key_exists( 'date', $_GET ) ) {
 	}
 }
 
-$report = get_orbis_timesheets_annual_report(
+$report = \Pronamic\Orbis\Timesheets\AnnualReport::get(
 	[
 		'date' => $date,
 	]

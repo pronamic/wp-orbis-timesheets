@@ -8,6 +8,8 @@
  * @package   Pronamic\Orbis\Timesheets
  */
 
+declare(strict_types=1);
+
 namespace Pronamic\Orbis\Timesheets;
 
 use DateTime;
@@ -15,7 +17,7 @@ use DateTime;
 /**
  * Timesheet entry class
  */
-class TimesheetEntry {
+final class TimesheetEntry {
 	/**
 	 * Identifier.
 	 *
@@ -104,11 +106,11 @@ class TimesheetEntry {
 		$this->date = new DateTime();
 	}
 
-	public function get_date() {
+	public function get_date(): DateTime {
 		return $this->date;
 	}
 
-	public function set_date( DateTime $date ) {
+	public function set_date( DateTime $date ): void {
 		$this->date = $date;
 	}
 }

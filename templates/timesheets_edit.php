@@ -4,12 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Errors
-global $orbis_errors;
+$id = \Pronamic\Orbis\Timesheets\Input::int( INPUT_GET, 'entry_id' );
 
-$id = orbis_timesheets_filter_int_input( INPUT_GET, 'entry_id' );
-
-$entry = orbis_timesheets_get_entry( $id );
+$entry = ( null === $id ) ? null : \Pronamic\Orbis\Timesheets\Plugin::instance()->entries->get( $id );
 
 if ( $entry ) : ?>
 

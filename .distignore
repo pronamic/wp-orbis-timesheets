@@ -29,6 +29,8 @@ phpmd.ruleset.xml
 phpunit.xml.dist
 
 phpstan.neon
+phpstan.neon.dist
+/.phpstan/
 
 psalm.xml
 

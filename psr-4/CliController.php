@@ -8,6 +8,8 @@
  * @package   Pronamic\Orbis\Timesheets
  */
 
+declare(strict_types=1);
+
 namespace Pronamic\Orbis\Timesheets;
 
 use WP_CLI;
@@ -15,13 +17,13 @@ use WP_CLI;
 /**
  * CLI controller class
  */
-class CliController {
+final class CliController {
 	/**
 	 * Setup.
 	 *
 	 * @return void
 	 */
-	public function setup() {
+	public function setup(): void {
 		\add_action( 'cli_init', $this->cli_init( ... ) );
 	}
 
@@ -30,7 +32,7 @@ class CliController {
 	 *
 	 * @return void
 	 */
-	public function cli_init() {
+	private function cli_init(): void {
 		$synopsis = [
 			[
 				'type'        => 'flag',

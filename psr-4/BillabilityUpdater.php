@@ -8,6 +8,8 @@
  * @package   Pronamic\Orbis\Timesheets
  */
 
+declare(strict_types=1);
+
 namespace Pronamic\Orbis\Timesheets;
 
 /**
@@ -22,7 +24,7 @@ namespace Pronamic\Orbis\Timesheets;
  *   the project budget, otherwise they are non-billable.
  * - Entries without a project are left untouched.
  */
-class BillabilityUpdater {
+final class BillabilityUpdater {
 	/**
 	 * Update the billability of a timesheet entry.
 	 *

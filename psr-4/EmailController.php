@@ -8,6 +8,8 @@
  * @package   Pronamic\Orbis\Timesheets
  */
 
+declare(strict_types=1);
+
 namespace Pronamic\Orbis\Timesheets;
 
 use DateTime;
@@ -15,56 +17,45 @@ use DateTime;
 /**
  * Email controller class
  */
-class EmailController {
+final class EmailController {
 	/**
-	 * Plugin.
-	 *
-	 * @var Orbis_Timesheets_Plugin
+	 * Construct email controller.
 	 */
-	private $plugin;
-
-	/**
-	 * Constructs and intialize e-mail object.
-	 *
-	 * @param Orbis_Timesheets_Plugin $plugin
-	 */
-	public function __construct( $plugin ) {
-		$this->plugin = $plugin;
-
-		add_action( 'orbis_email_top', $this->email_top( ... ) );
+	public function __construct() {
+		\add_action( 'orbis_email_top', $this->email_top( ... ) );
 	}
 
 	/**
 	 * Sends an email containing this week's timesheets to all selected users.
 	 */
-	public function email_top() {
+	private function email_top(): void {
 		global $wpdb;
 
-		$now = time();
+		$now = \time();
 
-		$monday = strtotime( 'last monday midnight', $now );
+		$monday = (int) \strtotime( 'last monday midnight', $now );
 
-		$datetime1 = new DateTime( date( 'Y-m-d', $monday ) );
-		$datetime2 = new DateTime( date( 'Y-m-d', $now ) );
+		$datetime1 = new DateTime( \date( 'Y-m-d', $monday ) );
+		$datetime2 = new DateTime( \date( 'Y-m-d', $now ) );
 		$interval  = $datetime1->diff( $datetime2 );
 
-		$days = $interval->format( '%a' );
+		$days = (int) $interval->format( '%a' );
 
 		$dates = [];
 
 		for ( $i = $days; $i >= 0; $i-- ) {
-			$dates[ date( 'Y-m-d', strtotime( '- ' . $i . ' day', $now ) ) ] = null;
+			$dates[ \date( 'Y-m-d', (int) \strtotime( '- ' . $i . ' day', $now ) ) ] = null;
 		}
 
-		$user_ids = get_users(
+		$user_ids = \get_users(
 			[
 				'fields'     => 'ids',
 				'meta_key'   => '_orbis_user', // WPCS: slow query ok.
 				'meta_value' => 'true', // WPCS: slow query ok.
-			] 
+			]
 		);
 
-		$query_user_ids = implode( ',', $user_ids );
+		$query_user_ids = \implode( ',', $user_ids );
 
 		$query = $wpdb->prepare(
 			"
@@ -83,8 +74,8 @@ class EmailController {
 			ORDER BY
 				user_id, date
 			",
-			date( 'Y-m-d', $monday ),
-			date( 'Y-m-d', $now )
+			\date( 'Y-m-d', $monday ),
+			\date( 'Y-m-d', $now )
 		);
 
 		$results = $wpdb->get_results( $query );

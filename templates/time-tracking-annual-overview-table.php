@@ -34,7 +34,7 @@ $today = new DateTime();
 				foreach ( $user->weeks as $week ) {
 					$day = $week->days[ $week_day->day_of_week ];
 
-					$level = orbis_timesheet_get_threshold_level( $day->total, $day->threshold );
+					$level = \Pronamic\Orbis\Timesheets\AnnualReport::get_threshold_level( $day->total, $day->threshold );
 
 					if ( in_array( 'holiday', $day->classes, true ) ) {
 						$level = 'holiday';
@@ -104,7 +104,7 @@ $today = new DateTime();
 					orbis_time( $week->threshold )
 				);
 
-				$level = orbis_timesheet_get_threshold_level( $week->total, $week->threshold );
+				$level = \Pronamic\Orbis\Timesheets\AnnualReport::get_threshold_level( $week->total, $week->threshold );
 
 				$sunday = $week->date->modify( '-1 day' );
 

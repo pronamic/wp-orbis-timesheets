@@ -1,0 +1,10 @@
+parameters:
+    level: 5
+    paths:
+        - psr-4/
+        - functions.php
+        - orbis-timesheets.php
+    scanFiles:
+        - .phpstan/orbis.stub
+        - packages/woocommerce/action-scheduler/functions.php
+        - vendor/wp-cli/wp-cli/php/utils.php

@@ -170,9 +170,9 @@ foreach ( Billability::sum_seconds( $wpdb->get_results( $query ), 'duration' ) a
 
 $week_billable_percentage = $week_counted_seconds > 0 ? (int) round( $week_billable_seconds / $week_counted_seconds * 100 ) : null;
 
-$week_total              = 0;
-$week_schedule           = 0;
-$days                    = [];
+$week_total    = 0;
+$week_schedule = 0;
+$days          = [];
 
 
 $week = new DatePeriod(
@@ -344,15 +344,15 @@ $url = add_query_arg( 'message', false );
 							$links = [];
 
 							if ( ! empty( $registration->contact_post_id ) ) {
-								$links[] = sprintf( '<a href="%s">%s</a>', esc_attr( orbis_post_link( $registration->contact_post_id ) ), esc_html( $registration->contact_name ) );
+								$links[] = sprintf( '<a href="%s">%s</a>', esc_attr( get_permalink( $registration->contact_post_id ) ), esc_html( $registration->contact_name ) );
 							}
 
 							if ( ! empty( $registration->project_post_id ) ) {
-								$links[] = sprintf( '<a href="%s">%s</a>', esc_attr( orbis_post_link( $registration->project_post_id ) ), esc_html( $registration->project_name ) );
+								$links[] = sprintf( '<a href="%s">%s</a>', esc_attr( get_permalink( $registration->project_post_id ) ), esc_html( $registration->project_name ) );
 							}
 
 							if ( ! empty( $registration->subscription_post_id ) ) {
-								$links[] = sprintf( '<a href="%s">%s</a>', esc_attr( orbis_post_link( $registration->subscription_post_id ) ), esc_html( $registration->subscription_name ) );
+								$links[] = sprintf( '<a href="%s">%s</a>', esc_attr( get_permalink( $registration->subscription_post_id ) ), esc_html( $registration->subscription_name ) );
 							}
 
 							echo implode( ' - ', $links );
@@ -363,7 +363,7 @@ $url = add_query_arg( 'message', false );
 							<?php echo $registration->activity_name; ?>
 						</td>
 						<td>
-							<?php orbis_timesheets_the_entry_description( $registration->work_description ); ?>
+							<?php echo wp_kses_post( apply_filters( 'orbis_timesheets_entry_description', $registration->work_description ) ); ?>
 						</td>
 						<td>
 							<?php echo $registration->work_date; ?>
@@ -414,7 +414,7 @@ $url = add_query_arg( 'message', false );
 
 		$selected = new DateTime( '@' . $timestamp );
 
-		$report = get_orbis_timesheets_annual_report(
+		$report = \Pronamic\Orbis\Timesheets\AnnualReport::get(
 			[
 				'user' => $current_user->user_login,
 			]

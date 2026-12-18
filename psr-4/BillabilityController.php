@@ -8,6 +8,8 @@
  * @package   Pronamic\Orbis\Timesheets
  */
 
+declare(strict_types=1);
+
 namespace Pronamic\Orbis\Timesheets;
 
 use Exception;
@@ -20,7 +22,7 @@ use Exception;
  *
  * @link https://actionscheduler.org/
  */
-class BillabilityController {
+final readonly class BillabilityController {
 	/**
 	 * Construct billability controller.
 	 *
@@ -36,7 +38,7 @@ class BillabilityController {
 	 *
 	 * @return void
 	 */
-	public function setup() {
+	public function setup(): void {
 		\add_action( 'orbis_timesheets_entry_saved', $this->schedule_entry_update( ... ) );
 
 		// Projects are synced to the `orbis_projects` table at priority 500.
@@ -52,7 +54,7 @@ class BillabilityController {
 	 * @param int $entry_id Timesheet entry ID.
 	 * @return void
 	 */
-	public function schedule_entry_update( $entry_id ) {
+	private function schedule_entry_update( $entry_id ): void {
 		\as_enqueue_async_action(
 			'orbis_timesheets_update_entry_billability',
 			[
@@ -69,7 +71,7 @@ class BillabilityController {
 	 * @param int $post_id Project post ID.
 	 * @return void
 	 */
-	public function schedule_project_update( $post_id ) {
+	private function schedule_project_update( $post_id ): void {
 		global $wpdb;
 
 		if ( \defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
@@ -104,7 +106,7 @@ class BillabilityController {
 	 * @return void
 	 * @throws Exception Throws an exception when the update fails, so Action Scheduler marks the action as failed.
 	 */
-	public function update_entry_billability( $entry_id ) {
+	private function update_entry_billability( $entry_id ): void {
 		global $wpdb;
 
 		$result = $this->updater->update_entry( (int) $entry_id );
@@ -121,7 +123,7 @@ class BillabilityController {
 	 * @return void
 	 * @throws Exception Throws an exception when the update fails, so Action Scheduler marks the action as failed.
 	 */
-	public function update_project_billability( $project_id ) {
+	private function update_project_billability( $project_id ): void {
 		global $wpdb;
 
 		$result = $this->updater->update_project( (int) $project_id );

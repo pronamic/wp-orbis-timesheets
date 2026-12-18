@@ -11,3 +11,5 @@
 /phpcs.xml.dist      export-ignore
 /phpmd.ruleset.xml   export-ignore
 /rector.php         export-ignore
+/phpstan.neon.dist   export-ignore
+/.phpstan/           export-ignore

@@ -25,7 +25,7 @@ $period_options = [
 	'all'       => __( 'All time', 'orbis-timesheets' ),
 ];
 
-$period = orbis_timesheets_filter_text_input( INPUT_GET, 'start' );
+$period = \Pronamic\Orbis\Timesheets\Input::text( INPUT_GET, 'start' );
 
 if ( ! array_key_exists( (string) $period, $period_options ) ) {
 	$period = '-1 week';

@@ -37,7 +37,7 @@ $week_this = [
 ];
 
 // Start date
-$value = orbis_timesheets_filter_text_input( INPUT_GET, 'start_date' );
+$value = \Pronamic\Orbis\Timesheets\Input::text( INPUT_GET, 'start_date' );
 if ( empty( $value ) ) {
 	$start_date = $week_this['start_date'];
 } else {
@@ -45,7 +45,7 @@ if ( empty( $value ) ) {
 }
 
 // End date
-$value = orbis_timesheets_filter_text_input( INPUT_GET, 'end_date' );
+$value = \Pronamic\Orbis\Timesheets\Input::text( INPUT_GET, 'end_date' );
 if ( empty( $value ) ) {
 	$end_date = $week_this['end_date'];
 } else {
@@ -66,7 +66,7 @@ $next = [
 ];
 
 // Inputs
-$user = orbis_timesheets_filter_int_input( INPUT_GET, 'user' );
+$user = \Pronamic\Orbis\Timesheets\Input::int( INPUT_GET, 'user' );
 
 // Build query
 $query = 'WHERE 1 = 1';
@@ -260,7 +260,7 @@ $url_next      = add_query_arg( orbis_format_timestamps( $next, 'd-m-Y' ) );
 			[
 				'name'             => 'user',
 				'id'               => 'user',
-				'selected'         => orbis_timesheets_filter_int_input( INPUT_GET, 'user' ) ?? 0,
+				'selected'         => \Pronamic\Orbis\Timesheets\Input::int( INPUT_GET, 'user' ) ?? 0,
 				'show_option_none' => __( 'All users', 'orbis-timesheets' ),
 				'class'            => 'form-select',
 				'include'          => $users,

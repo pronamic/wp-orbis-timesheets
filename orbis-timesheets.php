@@ -24,30 +24,29 @@
  * GitHub URI:        https://github.com/pronamic/wp-orbis-timesheets
  */
 
+declare(strict_types=1);
+
 namespace Pronamic\Orbis\Timesheets;
 
-/**
- * Autoload.
- */
-require_once __DIR__ . '/vendor/autoload_packages.php';
+if ( ! \defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-/**
- * Action Scheduler.
- *
- * @link https://actionscheduler.org/
- */
-require_once __DIR__ . '/vendor/woocommerce/action-scheduler/action-scheduler.php';
+( static function (): void {
+	$autoload_path = __DIR__ . '/vendor/autoload_packages.php';
 
-/**
- * Bootstrap.
- */
-add_action(
-	'plugins_loaded',
-	function () {
-		\load_plugin_textdomain( 'orbis-timesheets', false, \dirname( \plugin_basename( __FILE__ ) ) . '/languages' );
-
-		global $orbis_timesheets_plugin;
-
-		$orbis_timesheets_plugin = new Plugin();
+	if ( \file_exists( $autoload_path ) ) {
+		require_once $autoload_path;
 	}
-);
+
+	/**
+	 * Action Scheduler.
+	 *
+	 * @link https://actionscheduler.org/
+	 */
+	require_once __DIR__ . '/packages/woocommerce/action-scheduler/action-scheduler.php';
+
+	require_once __DIR__ . '/functions.php';
+
+	Plugin::instance();
+} )();

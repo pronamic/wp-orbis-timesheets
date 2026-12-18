@@ -8,30 +8,64 @@
  * @package   Pronamic\Orbis\Timesheets
  */
 
+declare(strict_types=1);
+
 namespace Pronamic\Orbis\Timesheets;
 
 /**
  * Plugin class
  */
-class Plugin {
+final class Plugin {
+	/**
+	 * Instance.
+	 *
+	 * @var self|null
+	 */
+	private static ?self $instance = null;
+
+	/**
+	 * Timesheet entry repository.
+	 *
+	 * @var TimesheetEntryRepository
+	 */
+	public readonly TimesheetEntryRepository $entries;
+
+	/**
+	 * Registration form.
+	 *
+	 * @var RegistrationForm
+	 */
+	public readonly RegistrationForm $registration_form;
+
+	/**
+	 * Return instance of this class.
+	 *
+	 * @return self A single instance of this class.
+	 */
+	public static function instance(): self {
+		self::$instance ??= new self();
+
+		return self::$instance;
+	}
+
 	/**
 	 * Construct plugin.
 	 */
-	public function __construct() {
-		include __DIR__ . '/../includes/functions.php';
-		include __DIR__ . '/../includes/project-template.php';
-		include __DIR__ . '/../includes/shortcodes.php';
+	private function __construct() {
+		$this->entries           = new TimesheetEntryRepository();
+		$this->registration_form = new RegistrationForm( $this->entries );
 
 		$controllers = [
+			$this->registration_form,
 			new BillabilityController(),
 			new CliController(),
-			new EmailController( $this ),
-			new RewriteController( $this ),
-			new TemplateController( $this ),
+			new EmailController(),
+			new RewriteController(),
+			new TemplateController(),
 		];
 
-		if ( is_admin() ) {
-			$controllers[] = new AdminController( $this );
+		if ( \is_admin() ) {
+			$controllers[] = new AdminController();
 		}
 
 		foreach ( $controllers as $controller ) {
@@ -40,15 +74,15 @@ class Plugin {
 			}
 		}
 
-		add_action( 'init', $this->init( ... ) );
+		\add_action( 'init', $this->init( ... ) );
 	}
 
 	/**
 	 * Initialize.
-	 * 
+	 *
 	 * @return void
 	 */
-	public function init() {
+	private function init(): void {
 		global $wpdb;
 
 		$wpdb->orbis_timesheets = $wpdb->prefix . 'orbis_timesheets';
@@ -64,36 +98,36 @@ class Plugin {
 
 		\register_taxonomy(
 			'orbis_timesheets_activity',
-			null,
+			[],
 			[
 				'hierarchical'      => true,
 				'labels'            => [
-					'name'              => _x( 'Timesheets Activities', 'taxonomy general name', 'orbis-timesheets' ),
-					'singular_name'     => _x( 'Timesheets Activity', 'taxonomy singular name', 'orbis-timesheets' ),
-					'search_items'      => __( 'Search Timesheets Activities', 'orbis-timesheets' ),
-					'all_items'         => __( 'All Timesheets Activities', 'orbis-timesheets' ),
-					'parent_item'       => __( 'Parent Timesheets Activity', 'orbis-timesheets' ),
-					'parent_item_colon' => __( 'Parent Activity:', 'orbis-timesheets' ),
-					'edit_item'         => __( 'Edit Activity', 'orbis-timesheets' ),
-					'update_item'       => __( 'Update Activity', 'orbis-timesheets' ),
-					'add_new_item'      => __( 'Add New Activity', 'orbis-timesheets' ),
-					'new_item_name'     => __( 'New Activity Name', 'orbis-timesheets' ),
-					'menu_name'         => __( 'Activities', 'orbis-timesheets' ),
+					'name'              => \_x( 'Timesheets Activities', 'taxonomy general name', 'orbis-timesheets' ),
+					'singular_name'     => \_x( 'Timesheets Activity', 'taxonomy singular name', 'orbis-timesheets' ),
+					'search_items'      => \__( 'Search Timesheets Activities', 'orbis-timesheets' ),
+					'all_items'         => \__( 'All Timesheets Activities', 'orbis-timesheets' ),
+					'parent_item'       => \__( 'Parent Timesheets Activity', 'orbis-timesheets' ),
+					'parent_item_colon' => \__( 'Parent Activity:', 'orbis-timesheets' ),
+					'edit_item'         => \__( 'Edit Activity', 'orbis-timesheets' ),
+					'update_item'       => \__( 'Update Activity', 'orbis-timesheets' ),
+					'add_new_item'      => \__( 'Add New Activity', 'orbis-timesheets' ),
+					'new_item_name'     => \__( 'New Activity Name', 'orbis-timesheets' ),
+					'menu_name'         => \__( 'Activities', 'orbis-timesheets' ),
 				],
 				'show_ui'           => true,
 				'show_admin_column' => true,
 				'query_var'         => true,
 				'rewrite'           => [ 'slug' => 'genre' ],
-			] 
+			]
 		);
 	}
 
 	/**
 	 * Install.
-	 * 
+	 *
 	 * @return void
 	 */
-	public function install() {
+	private function install(): void {
 		global $wpdb;
 
 		$charset_collate = $wpdb->get_charset_collate();
@@ -148,7 +182,7 @@ class Plugin {
 	 *
 	 * @return void
 	 */
-	private function add_foreign_keys() {
+	private function add_foreign_keys(): void {
 		global $wpdb;
 
 		$table = $wpdb->orbis_timesheets;

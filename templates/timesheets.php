@@ -6,9 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $user_id = get_current_user_id();
 
-$date     = orbis_timesheets_filter_text_input( INPUT_GET, 'date' );
-$action   = orbis_timesheets_filter_text_input( INPUT_GET, 'edit' );
-$entry_id = orbis_timesheets_filter_int_input( INPUT_GET, 'entry_id' );
+$date     = \Pronamic\Orbis\Timesheets\Input::text( INPUT_GET, 'date' );
+$action   = \Pronamic\Orbis\Timesheets\Input::text( INPUT_GET, 'edit' );
+$entry_id = \Pronamic\Orbis\Timesheets\Input::int( INPUT_GET, 'entry_id' );
 
 $timestamp = ( null === $date ) ? false : strtotime( $date );
 if ( ! $timestamp ) {
