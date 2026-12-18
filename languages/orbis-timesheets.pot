@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T09:33:00+00:00\n"
+"POT-Creation-Date: 2026-12-18T09:47:23+00:00\n"
 "Project-Id-Version: Orbis Timesheets 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-timesheets\n"
 "X-Domain: orbis-timesheets\n"
@@ -53,8 +53,8 @@ msgstr ""
 #: templates/emails/user-timesheet.php:22
 #: templates/project-timesheet.php:60
 #: templates/subscription-timesheet.php:242
-#: templates/weekly-overview.php:105
-#: templates/weekly-report.php:336
+#: templates/weekly-overview.php:128
+#: templates/weekly-report.php:288
 msgid "User"
 msgstr ""
 
@@ -71,18 +71,18 @@ msgid "Activity"
 msgstr ""
 
 #: admin/page-timesheets.php:96
-#: templates/monthly-report.php:180
+#: templates/monthly-report.php:219
 #: templates/project-timesheet.php:62
 #: templates/subscription-timesheet.php:243
 #: templates/timesheets_overview.php:304
-#: templates/weekly-report.php:339
+#: templates/weekly-report.php:292
 #: templates/work_registration_fields.php:154
 msgid "Description"
 msgstr ""
 
 #: admin/page-timesheets.php:99
-#: templates/monthly-report.php:121
-#: templates/monthly-report.php:177
+#: templates/monthly-report.php:168
+#: templates/monthly-report.php:216
 #: templates/project-timesheet.php:59
 #: templates/subscription-timesheet.php:241
 #: templates/time-tracking-annual-overview.php:36
@@ -92,7 +92,7 @@ msgstr ""
 
 #: admin/page-timesheets.php:102
 #: templates/contacts-top.php:98
-#: templates/monthly-report.php:181
+#: templates/monthly-report.php:220
 #: templates/project-months.php:54
 #: templates/project-timesheet.php:63
 #: templates/projects-top.php:109
@@ -100,16 +100,16 @@ msgstr ""
 #: templates/subscription-timesheet.php:244
 #: templates/subscriptions-top.php:116
 #: templates/timesheets_overview.php:306
-#: templates/weekly-report.php:340
+#: templates/weekly-report.php:293
 #: templates/work_registration_fields.php:162
 msgid "Time"
 msgstr ""
 
 #: admin/page-timesheets.php:105
-#: templates/monthly-report.php:182
+#: templates/monthly-report.php:221
 #: templates/project-timesheet.php:64
 #: templates/timesheets_overview.php:307
-#: templates/weekly-report.php:341
+#: templates/weekly-report.php:294
 msgid "Billability"
 msgstr ""
 
@@ -137,13 +137,11 @@ msgstr ""
 
 #: psr-4/Billability.php:46
 #: templates/timesheets_overview.php:246
-#: templates/weekly-report.php:314
 msgctxt "billability"
 msgid "Billable"
 msgstr ""
 
 #: psr-4/Billability.php:47
-#: templates/weekly-report.php:319
 msgctxt "billability"
 msgid "Non-billable"
 msgstr ""
@@ -304,59 +302,75 @@ msgid "Period"
 msgstr ""
 
 #: templates/contacts-top.php:89
-#: templates/monthly-report.php:150
+#: templates/monthly-report.php:191
 #: templates/projects-top.php:99
 #: templates/subscriptions-top.php:105
 #: templates/time-tracking-annual-overview.php:41
-#: templates/weekly-report.php:274
+#: templates/weekly-report.php:262
 msgid "Filter"
 msgstr ""
 
 #: templates/contacts-top.php:97
-#: templates/monthly-report.php:178
-#: templates/weekly-report.php:337
+#: templates/monthly-report.php:217
+#: templates/weekly-report.php:290
 #: templates/work_registration_fields.php:81
 msgid "Contact"
 msgstr ""
 
-#: templates/monthly-report.php:140
+#: templates/monthly-report.php:27
+msgid "Failed to parse date."
+msgstr ""
+
+#: templates/monthly-report.php:156
+#: templates/weekly-overview.php:110
+#: templates/weekly-report.php:225
+msgid "Date navigation"
+msgstr ""
+
+#: templates/monthly-report.php:157
+#: templates/monthly-report.php:159
+msgid "Previous month"
+msgstr ""
+
+#: templates/monthly-report.php:161
+msgid "This month"
+msgstr ""
+
+#: templates/monthly-report.php:162
+#: templates/monthly-report.php:164
+msgid "Next month"
+msgstr ""
+
+#: templates/monthly-report.php:177
 msgid "— Current user —"
 msgstr ""
 
-#. translators: %s: Report name.
-#: templates/monthly-report.php:159
-#, php-format
-msgid "Monthly report - %1$s - %2$s - %3$s"
+#: templates/monthly-report.php:207
+#: templates/weekly-report.php:278
+msgid "No registrations found."
 msgstr ""
 
-#: templates/monthly-report.php:170
-msgid "Registrations"
-msgstr ""
-
-#: templates/monthly-report.php:179
+#: templates/monthly-report.php:218
 #: templates/projects-top.php:108
-#: templates/weekly-report.php:338
+#: templates/weekly-report.php:291
 #: templates/work_registration_fields.php:93
 msgid "Project"
 msgstr ""
 
-#: templates/monthly-report.php:195
+#. translators: 1: Week number, 2: Start date, 3: End date.
+#: templates/monthly-report.php:234
 #, php-format
 msgid "Week %1$s: %2$s - %3$s"
 msgstr ""
 
-#: templates/monthly-report.php:235
-#, php-format
-msgid "Subtotal week %s"
-msgstr ""
-
-#: templates/monthly-report.php:274
+#: templates/monthly-report.php:288
+#: templates/partials/billability-summary.php:32
 #: templates/project-months.php:60
 #: templates/subscription-timesheet.php:134
 #: templates/subscription-timesheet.php:250
-#: templates/weekly-overview.php:113
-#: templates/weekly-report.php:309
-#: templates/weekly-report.php:342
+#: templates/weekly-overview.php:138
+#: templates/weekly-overview.php:188
+#: templates/weekly-report.php:372
 msgid "Total"
 msgstr ""
 
@@ -366,6 +380,15 @@ msgstr ""
 
 #: templates/new-registration-form.php:31
 msgid "Register"
+msgstr ""
+
+#: templates/partials/billability-summary.php:47
+msgctxt "billability"
+msgid "Other"
+msgstr ""
+
+#: templates/partials/billability-summary.php:58
+msgid "of the hours are billable"
 msgstr ""
 
 #: templates/project-months.php:53
@@ -424,10 +447,14 @@ msgid "Week navigation"
 msgstr ""
 
 #: templates/timesheets_overview.php:212
+#: templates/weekly-overview.php:111
+#: templates/weekly-overview.php:113
 msgid "Previous week"
 msgstr ""
 
 #: templates/timesheets_overview.php:232
+#: templates/weekly-overview.php:116
+#: templates/weekly-overview.php:118
 msgid "Next week"
 msgstr ""
 
@@ -451,65 +478,42 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: templates/weekly-overview.php:80
-msgctxt "previous"
-msgid "<"
+#. translators: 1: Week number, 2: Period.
+#: templates/weekly-overview.php:68
+#: templates/weekly-report.php:87
+#, php-format
+msgid "Week %1$s · %2$s"
 msgstr ""
 
-#: templates/weekly-overview.php:81
-msgctxt "next"
-msgid ">"
-msgstr ""
-
-#: templates/weekly-overview.php:82
-#: templates/weekly-report.php:236
+#: templates/weekly-overview.php:115
+#: templates/weekly-report.php:230
 msgid "This week"
 msgstr ""
 
-#: templates/weekly-overview.php:94
-#, php-format
-msgid "Week %s"
+#: templates/weekly-report.php:226
+#: templates/weekly-report.php:228
+msgid "Previous period"
 msgstr ""
 
-#: templates/weekly-report.php:234
-msgctxt "previous"
-msgid "←"
+#: templates/weekly-report.php:231
+#: templates/weekly-report.php:233
+msgid "Next period"
 msgstr ""
 
-#: templates/weekly-report.php:235
-msgctxt "next"
-msgid "→"
-msgstr ""
-
-#: templates/weekly-report.php:241
+#: templates/weekly-report.php:237
 msgid "Start date"
 msgstr ""
 
-#: templates/weekly-report.php:245
+#: templates/weekly-report.php:239
 msgid "End date"
 msgstr ""
 
-#: templates/weekly-report.php:264
+#: templates/weekly-report.php:248
 msgid "All users"
 msgstr ""
 
-#: templates/weekly-report.php:290
-#, php-format
-msgid "%s of the hours are billable"
-msgstr ""
-
-#: templates/weekly-report.php:297
-#: templates/weekly-report.php:299
-#, php-format
-msgid "%s Complete"
-msgstr ""
-
-#: templates/weekly-report.php:324
-msgctxt "billability"
-msgid "Other"
-msgstr ""
-
-#: templates/weekly-report.php:383
+#. translators: 1: Billable time, 2: Unbillable time.
+#: templates/weekly-report.php:354
 #, php-format
 msgid "%1$s billable, %2$s unbillable"
 msgstr ""

@@ -1,112 +1,130 @@
 <?php
 /**
- * Report template
+ * Weekly report
  *
  * @author    Pronamic <info@pronamic.eu>
- * @copyright 2005-2024 Pronamic
+ * @copyright 2005-2026 Pronamic
  * @license   GPL-2.0-or-later
  * @package   Pronamic\Orbis\Timesheets
  */
 
 use Pronamic\Orbis\Timesheets\Billability;
+use Pronamic\Orbis\Timesheets\Input;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-get_header();
-
-// Globals
 global $wpdb;
 
-// Functions
-function orbis_format_timestamps( array $timestamps, $format ) {
-	$dates = [];
-
-	foreach ( $timestamps as $key => $value ) {
-		$dates[ $key ] = date( $format, $value );
+/**
+ * Parse a date from the query string, `Y-m-d` from the date inputs or `d-m-Y` from older links.
+ *
+ * @param string|null $value Value.
+ * @return DateTimeImmutable|null
+ */
+$parse_date = static function ( $value ) {
+	if ( null === $value || '' === $value ) {
+		return null;
 	}
 
-	return $dates;
+	foreach ( [ '!Y-m-d', '!d-m-Y' ] as $format ) {
+		$date = DateTimeImmutable::createFromFormat( $format, $value, wp_timezone() );
+
+		if ( false !== $date ) {
+			return $date;
+		}
+	}
+
+	return null;
+};
+
+// This week, Monday to Sunday.
+$week_start = new DateTimeImmutable( 'monday this week', wp_timezone() );
+$week_end   = $week_start->modify( '+6 days' );
+
+$start_date = $parse_date( Input::text( INPUT_GET, 'start_date' ) ) ?? $week_start;
+$end_date   = $parse_date( Input::text( INPUT_GET, 'end_date' ) ) ?? $week_end;
+
+if ( $end_date < $start_date ) {
+	$end_date = $start_date;
 }
 
-// This week
-$week_this = [
-	'start_date' => strtotime( 'sunday this week -1 week' ),
-	'end_date'   => strtotime( 'sunday this week' ),
-];
+// Previous and next move by the number of days in the period.
+$number_days = $start_date->diff( $end_date )->days + 1;
 
-// Start date
-$value = \Pronamic\Orbis\Timesheets\Input::text( INPUT_GET, 'start_date' );
-if ( empty( $value ) ) {
-	$start_date = $week_this['start_date'];
+$is_week = '1' === $start_date->format( 'N' ) && 7 === $number_days;
+
+$user = Input::int( INPUT_GET, 'user' );
+
+$period_url = static function ( DateTimeImmutable $start, DateTimeImmutable $end ) {
+	return add_query_arg(
+		[
+			'start_date' => $start->format( 'Y-m-d' ),
+			'end_date'   => $end->format( 'Y-m-d' ),
+		]
+	);
+};
+
+$url_previous  = $period_url( $start_date->modify( '-' . $number_days . ' days' ), $end_date->modify( '-' . $number_days . ' days' ) );
+$url_next      = $period_url( $start_date->modify( '+' . $number_days . ' days' ), $end_date->modify( '+' . $number_days . ' days' ) );
+$url_week_this = $period_url( $week_start, $week_end );
+
+// Title.
+if ( $start_date->format( 'Y-m-d' ) === $end_date->format( 'Y-m-d' ) ) {
+	$period_label = wp_date( 'l j F Y', $start_date->getTimestamp() );
+} elseif ( $start_date->format( 'Y-m' ) === $end_date->format( 'Y-m' ) ) {
+	$period_label = wp_date( 'j', $start_date->getTimestamp() ) . '–' . wp_date( 'j F Y', $end_date->getTimestamp() );
+} elseif ( $start_date->format( 'Y' ) === $end_date->format( 'Y' ) ) {
+	$period_label = wp_date( 'j F', $start_date->getTimestamp() ) . ' – ' . wp_date( 'j F Y', $end_date->getTimestamp() );
 } else {
-	$start_date = strtotime( $value );
+	$period_label = wp_date( 'j F Y', $start_date->getTimestamp() ) . ' – ' . wp_date( 'j F Y', $end_date->getTimestamp() );
 }
 
-// End date
-$value = \Pronamic\Orbis\Timesheets\Input::text( INPUT_GET, 'end_date' );
-if ( empty( $value ) ) {
-	$end_date = $week_this['end_date'];
-} else {
-	$end_date = strtotime( $value );
+if ( $is_week ) {
+	$period_label = sprintf(
+		/* translators: 1: Week number, 2: Period. */
+		__( 'Week %1$s · %2$s', 'orbis-timesheets' ),
+		ltrim( $start_date->format( 'W' ), '0' ),
+		$period_label
+	);
 }
 
-// Step
-$step = max( $end_date - $start_date, ( 3600 * 12 ) );
-
-$previous = [
-	'start_date' => $start_date - $step,
-	'end_date'   => $end_date - $step,
-];
-
-$next = [
-	'start_date' => $start_date + $step,
-	'end_date'   => $end_date + $step,
-];
-
-// Inputs
-$user = \Pronamic\Orbis\Timesheets\Input::int( INPUT_GET, 'user' );
-
-// Build query
-$query = 'WHERE 1 = 1';
-
-if ( $start_date ) {
-	$query .= $wpdb->prepare( ' AND date >= %s', date( 'Y-m-d', $start_date ) );
-}
-
-if ( $end_date ) {
-	$query .= $wpdb->prepare( ' AND date <= %s', date( 'Y-m-d', $end_date ) );
-}
-
-if ( $user ) {
-	$query .= $wpdb->prepare( ' AND user_id = %d', $user );
-}
-
-$query .= ' ORDER BY date ASC';
-
-// Get results
-$query_budgets = $wpdb->prepare(
-	"SELECT
-		project.id,
-		project.number_seconds - IFNULL( SUM( registration.number_seconds ), 0 ) AS seconds_available,
-		project.invoicable
-	FROM
-		$wpdb->orbis_projects AS project
-			LEFT JOIN
-		$wpdb->orbis_timesheets AS registration
-				ON (
-					project.id = registration.project_id
-						AND
-					registration.date <= %s
-				)
-	GROUP BY
-		project.id
-	",
-	date( 'Y-m-d', $start_date )
+// Budgets.
+$budgets = $wpdb->get_results(
+	$wpdb->prepare(
+		<<<SQL
+		SELECT
+			project.id,
+			project.number_seconds - IFNULL( SUM( registration.number_seconds ), 0 ) AS seconds_available,
+			project.invoicable
+		FROM
+			$wpdb->orbis_projects AS project
+				LEFT JOIN
+			$wpdb->orbis_timesheets AS registration
+					ON (
+						project.id = registration.project_id
+							AND
+						registration.date <= %s
+					)
+		GROUP BY
+			project.id
+		SQL,
+		$start_date->format( 'Y-m-d' )
+	),
+	OBJECT_K
 );
 
-$budgets = $wpdb->get_results( $query_budgets, OBJECT_K );
+// Registrations.
+$where = $wpdb->prepare(
+	'hr.date >= %s AND hr.date <= %s',
+	$start_date->format( 'Y-m-d' ),
+	$end_date->format( 'Y-m-d' )
+);
+
+if ( $user ) {
+	$where .= $wpdb->prepare( ' AND hr.user_id = %d', $user );
+}
 
 $contact_select = 'NULL AS contact_id, NULL AS contact_name, NULL AS contact_post_id';
 $contact_join   = '';
@@ -118,7 +136,8 @@ if ( class_exists( \Pronamic\Orbis\Contacts\ContactsTable::class ) ) {
 	$contact_join   = "LEFT JOIN $contacts_table AS contact ON hr.contact_id = contact.id";
 }
 
-$query_hours = "
+$result = $wpdb->get_results(
+	<<<SQL
 	SELECT
 		hr.id AS registration_id,
 		project.id AS project_id,
@@ -139,14 +158,15 @@ $query_hours = "
 			LEFT JOIN
 		$wpdb->users AS user
 				ON hr.user_id = user.ID
-	$query
-";
+	WHERE
+		$where
+	ORDER BY
+		hr.date ASC,
+		hr.id ASC
+	SQL
+);
 
-$result = $wpdb->get_results( $query_hours );
-
-$total_seconds      = 0;
-$billable_seconds   = 0;
-$unbillable_seconds = 0;
+$days = [];
 
 foreach ( $result as $row ) {
 	$row->billable_seconds   = 0;
@@ -157,14 +177,12 @@ foreach ( $result as $row ) {
 
 		if ( $project->invoicable ) {
 			if ( $row->number_seconds < $project->seconds_available ) {
-				// 1800 seconds registred < 3600 seconds available
 				$row->billable_seconds = $row->number_seconds;
 			} else {
-				// 3600 seconds registred < 1800 seconds available
-				$seconds_avilable = max( 0, $project->seconds_available );
+				$seconds_available = max( 0, $project->seconds_available );
 
-				$row->billable_seconds   = $seconds_avilable;
-				$row->unbillable_seconds = $row->number_seconds - $seconds_avilable;
+				$row->billable_seconds   = $seconds_available;
+				$row->unbillable_seconds = $row->number_seconds - $seconds_available;
 			}
 		} else {
 			$row->unbillable_seconds = $row->number_seconds;
@@ -175,227 +193,193 @@ foreach ( $result as $row ) {
 		$row->unbillable_seconds = $row->number_seconds;
 	}
 
-	$total_seconds      += $row->number_seconds;
-	$billable_seconds   += $row->billable_seconds;
-	$unbillable_seconds += $row->unbillable_seconds;
+	$days[ $row->date ][] = $row;
 }
 
-$unbillable_hours = $unbillable_seconds / 60 / 60;
-$billable_hours   = $billable_seconds / 60 / 60;
-$total_hours      = $total_seconds / 60 / 60;
-
-if ( $total_seconds > 0 ) {
-	$total = $billable_seconds / $total_seconds * 100;
-} else {
-	$total = 0;
-}
-
-$amount = $billable_hours * 75;
-
-$billability_where = $wpdb->prepare(
-	'time_registration.date >= %s AND time_registration.date <= %s',
-	date( 'Y-m-d', $start_date ),
-	date( 'Y-m-d', $end_date )
-);
-
-if ( $user ) {
-	$billability_where .= $wpdb->prepare( ' AND time_registration.user_id = %d', $user );
-}
-
+// Billability.
 $billability_report = $wpdb->get_row(
 	<<<SQL
 	SELECT
-		SUM( time_registration.number_seconds ) AS total_seconds,
-		SUM( IF ( time_registration.billability IN ( 'billable', 'non_billable' ), time_registration.number_seconds, 0 ) ) AS billability_seconds,
-		SUM( IF ( 'billable' = time_registration.billability, time_registration.number_seconds, 0 ) ) AS billable_seconds,
-		SUM( IF ( 'non_billable' = time_registration.billability, time_registration.number_seconds, 0 ) ) AS non_billable_seconds,
-		SUM( IF ( time_registration.billability IN ( 'billable', 'non_billable' ), 0, time_registration.number_seconds ) ) AS other_seconds
+		SUM( hr.number_seconds ) AS total_seconds,
+		SUM( IF ( 'billable' = hr.billability, hr.number_seconds, 0 ) ) AS billable_seconds,
+		SUM( IF ( 'non_billable' = hr.billability, hr.number_seconds, 0 ) ) AS non_billable_seconds,
+		SUM( IF ( hr.billability IN ( 'billable', 'non_billable' ), 0, hr.number_seconds ) ) AS other_seconds
 	FROM
-		$wpdb->orbis_timesheets AS time_registration
+		$wpdb->orbis_timesheets AS hr
 	WHERE
-		$billability_where
-	;
+		$where
 	SQL
 );
 
-if ( null === $billability_report || null === $billability_report->total_seconds ) {
-	$billability_report = null;
-}
+$show_user = ! $user;
 
-// URL's
-$url_week_this = add_query_arg( orbis_format_timestamps( $week_this, 'd-m-Y' ) );
-$url_previous  = add_query_arg( orbis_format_timestamps( $previous, 'd-m-Y' ) );
-$url_next      = add_query_arg( orbis_format_timestamps( $next, 'd-m-Y' ) );
+$number_columns = $show_user ? 6 : 5;
+
+get_header();
 
 ?>
-<form method="get" action="" class="row row-cols-auto g-2 align-items-center mb-3">
-	<div class="col-auto">
-		<div class="btn-group" role="group" aria-label="Date navigation">
-			<a class="btn btn-secondary" href="<?php echo $url_previous; ?>"><?php echo esc_html( _x( '←', 'previous', 'orbis-timesheets' ) ); ?></a>
-			<a class="btn btn-secondary" href="<?php echo $url_next; ?>"><?php echo esc_html( _x( '→', 'next', 'orbis-timesheets' ) ); ?></a>
-			<a class="btn btn-secondary" href="<?php echo $url_week_this; ?>"><?php echo esc_html( __( 'This week', 'orbis-timesheets' ) ); ?></a>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+	<h2 class="h4 mb-0"><?php echo esc_html( $period_label ); ?></h2>
+
+	<form method="get" action="" class="d-flex flex-wrap align-items-center gap-2">
+		<div class="btn-group" role="group" aria-label="<?php esc_attr_e( 'Date navigation', 'orbis-timesheets' ); ?>">
+			<a class="btn btn-outline-secondary" href="<?php echo esc_url( $url_previous ); ?>" title="<?php esc_attr_e( 'Previous period', 'orbis-timesheets' ); ?>">
+				<span aria-hidden="true">←</span>
+				<span class="visually-hidden"><?php esc_html_e( 'Previous period', 'orbis-timesheets' ); ?></span>
+			</a>
+			<a class="btn btn-outline-secondary" href="<?php echo esc_url( $url_week_this ); ?>"><?php esc_html_e( 'This week', 'orbis-timesheets' ); ?></a>
+			<a class="btn btn-outline-secondary" href="<?php echo esc_url( $url_next ); ?>" title="<?php esc_attr_e( 'Next period', 'orbis-timesheets' ); ?>">
+				<span aria-hidden="true">→</span>
+				<span class="visually-hidden"><?php esc_html_e( 'Next period', 'orbis-timesheets' ); ?></span>
+			</a>
 		</div>
-	</div>
 
-	<div class="col-auto">
-		<input type="date" name="start_date" class="form-control" value="<?php echo esc_attr( date( 'Y-m-d', $start_date ) ); ?>" aria-label="<?php esc_attr_e( 'Start date', 'orbis-timesheets' ); ?>" />
-	</div>
+		<input type="date" name="start_date" class="form-control w-auto" value="<?php echo esc_attr( $start_date->format( 'Y-m-d' ) ); ?>" aria-label="<?php esc_attr_e( 'Start date', 'orbis-timesheets' ); ?>" />
 
-	<div class="col-auto">
-		<input type="date" name="end_date" class="form-control" value="<?php echo esc_attr( date( 'Y-m-d', $end_date ) ); ?>" aria-label="<?php esc_attr_e( 'End date', 'orbis-timesheets' ); ?>" />
-	</div>
+		<input type="date" name="end_date" class="form-control w-auto" value="<?php echo esc_attr( $end_date->format( 'Y-m-d' ) ); ?>" aria-label="<?php esc_attr_e( 'End date', 'orbis-timesheets' ); ?>" />
 
-	<div class="col-auto">
 		<?php
-
-		$users = get_users(
-			[
-				'fields'     => 'ids',
-				'meta_key'   => '_orbis_user',
-				'meta_value' => 'true',
-			]
-		);
 
 		wp_dropdown_users(
 			[
 				'name'             => 'user',
 				'id'               => 'user',
-				'selected'         => \Pronamic\Orbis\Timesheets\Input::int( INPUT_GET, 'user' ) ?? 0,
+				'selected'         => $user ?? 0,
 				'show_option_none' => __( 'All users', 'orbis-timesheets' ),
-				'class'            => 'form-select',
-				'include'          => $users,
+				'class'            => 'form-select w-auto',
+				'include'          => get_users(
+					[
+						'fields'     => 'ids',
+						'meta_key'   => '_orbis_user',
+						'meta_value' => 'true',
+					]
+				),
 			]
 		);
 
 		?>
-	</div>
 
-	<div class="col-auto">
-		<button type="submit" class="btn btn-secondary"><?php esc_html_e( 'Filter', 'orbis-timesheets' ); ?></button>
-	</div>
-</form>
-
-<hr>
-
-<div class="row">
-	<div class="col-md-12">
-		<p>
-			<?php
-
-			if ( $billability_report && $billability_report->billability_seconds > 0 ) {
-				$total = ( $billability_report->billable_seconds / $billability_report->billability_seconds ) * 100;
-			}
-
-			printf(
-				__( '%s of the hours are billable', 'orbis-timesheets' ),
-				'<span style="font-size: 2.5rem">' . esc_html( '' . round( $total ) . '%' ) . '</span>'
-			);
-
-			?>
-		</p>
-
-		<div class="progress" aria-label="<?php printf( __( '%s Complete', 'orbis-timesheets' ), '' . round( $total ) . '%' ); ?>">
-			<div class="progress-bar" role="progressbar" aria-valuenow="<?php echo round( $total ); ?>" aria-valuemin="0" aria-valuemax="100" style="width: <?php echo round( $total ) . '%'; ?>;">
-				<span class="visually-hidden"><?php printf( __( '%s Complete', 'orbis-timesheets' ), '' . round( $total ) . '%' ); ?></span>
-			</div>
-		</div>
-	</div>
+		<button type="submit" class="btn btn-primary"><?php esc_html_e( 'Filter', 'orbis-timesheets' ); ?></button>
+	</form>
 </div>
 
-<?php if ( $billability_report ) : ?>
+<?php
 
-	<div class="row">
-		<div class="col-md-3">
-			<p><?php _e( 'Total', 'orbis-timesheets' ); ?></p>
-			<h1><?php echo orbis_time( $billability_report->total_seconds ); ?></h1>
+if ( null !== $billability_report && null !== $billability_report->total_seconds ) {
+	include __DIR__ . '/partials/billability-summary.php';
+}
+
+?>
+
+<div class="card">
+	<?php if ( empty( $days ) ) : ?>
+
+		<div class="card-body text-body-secondary">
+			<?php esc_html_e( 'No registrations found.', 'orbis-timesheets' ); ?>
 		</div>
 
-		<div class="col-md-3">
-			<p><?php echo \esc_html( _x( 'Billable', 'billability', 'orbis-timesheets' ) ); ?></p>
-			<h1><?php echo orbis_time( $billability_report->billable_seconds ); ?></h1>
+	<?php else : ?>
+
+		<div class="table-responsive">
+			<table class="table table-hover mb-0">
+				<thead>
+					<tr>
+						<?php if ( $show_user ) : ?>
+							<th scope="col"><?php esc_html_e( 'User', 'orbis-timesheets' ); ?></th>
+						<?php endif; ?>
+						<th scope="col"><?php esc_html_e( 'Contact', 'orbis-timesheets' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Project', 'orbis-timesheets' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Description', 'orbis-timesheets' ); ?></th>
+						<th scope="col" class="text-end"><?php esc_html_e( 'Time', 'orbis-timesheets' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Billability', 'orbis-timesheets' ); ?></th>
+					</tr>
+				</thead>
+
+				<?php foreach ( $days as $day => $rows ) : ?>
+
+					<tbody class="table-group-divider">
+						<tr class="table-light">
+							<th colspan="<?php echo esc_attr( (string) ( $number_columns - 2 ) ); ?>" scope="rowgroup">
+								<?php
+
+								$day_date = DateTimeImmutable::createFromFormat( '!Y-m-d', $day, wp_timezone() );
+
+								echo esc_html( false === $day_date ? $day : ucfirst( wp_date( 'l j F Y', $day_date->getTimestamp() ) ) );
+
+								?>
+							</th>
+							<td class="text-end text-nowrap fw-semibold">
+								<?php echo esc_html( orbis_time( array_sum( wp_list_pluck( $rows, 'number_seconds' ) ) ) ); ?>
+							</td>
+							<td class="small">
+								<?php foreach ( Billability::sum_seconds( $rows, 'number_seconds' ) as $billability_total ) : ?>
+
+									<div class="text-nowrap">
+										<?php echo wp_kses_post( $billability_total->billability->badge() ); ?>
+										<?php echo esc_html( orbis_time( $billability_total->seconds ) ); ?>
+									</div>
+
+								<?php endforeach; ?>
+							</td>
+						</tr>
+
+						<?php foreach ( $rows as $row ) : ?>
+
+							<tr>
+								<?php if ( $show_user ) : ?>
+									<td class="text-nowrap"><?php echo esc_html( $row->user_name ); ?></td>
+								<?php endif; ?>
+								<td>
+									<?php if ( null !== $row->contact_post_id ) : ?>
+										<a href="<?php echo esc_url( get_permalink( $row->contact_post_id ) ); ?>"><?php echo esc_html( $row->contact_name ); ?></a>
+									<?php else : ?>
+										<?php echo esc_html( $row->contact_name ); ?>
+									<?php endif; ?>
+								</td>
+								<td>
+									<?php if ( null !== $row->project_post_id ) : ?>
+										<a href="<?php echo esc_url( get_permalink( $row->project_post_id ) ); ?>"><?php echo esc_html( $row->project_name ); ?></a>
+									<?php else : ?>
+										<?php echo esc_html( $row->project_name ); ?>
+									<?php endif; ?>
+								</td>
+								<td class="text-break small">
+									<?php echo wp_kses_post( apply_filters( 'orbis_timesheets_entry_description', $row->description ) ); ?>
+								</td>
+								<td class="text-end text-nowrap">
+									<?php
+
+									$time_title = sprintf(
+										/* translators: 1: Billable time, 2: Unbillable time. */
+										__( '%1$s billable, %2$s unbillable', 'orbis-timesheets' ),
+										orbis_time( $row->billable_seconds ),
+										orbis_time( $row->unbillable_seconds )
+									);
+
+									?>
+									<span data-bs-toggle="tooltip" title="<?php echo esc_attr( $time_title ); ?>"><?php echo esc_html( orbis_time( $row->number_seconds ) ); ?></span>
+								</td>
+								<td><?php echo wp_kses_post( Billability::from_value( $row->billability )->badge() ); ?></td>
+							</tr>
+
+						<?php endforeach; ?>
+					</tbody>
+
+				<?php endforeach; ?>
+
+				<tfoot class="table-group-divider">
+					<tr class="fw-semibold">
+						<th colspan="<?php echo esc_attr( (string) ( $number_columns - 2 ) ); ?>" scope="row"><?php esc_html_e( 'Total', 'orbis-timesheets' ); ?></th>
+						<td class="text-end text-nowrap"><?php echo esc_html( orbis_time( array_sum( wp_list_pluck( $result, 'number_seconds' ) ) ) ); ?></td>
+						<td></td>
+					</tr>
+				</tfoot>
+			</table>
 		</div>
 
-		<div class="col-md-3">
-			<p><?php echo \esc_html( _x( 'Non-billable', 'billability', 'orbis-timesheets' ) ); ?></p>
-			<h1><?php echo orbis_time( $billability_report->non_billable_seconds ); ?></h1>
-		</div>
+	<?php endif; ?>
+</div>
 
-		<div class="col-md-3">
-			<p><?php echo \esc_html( _x( 'Other', 'billability', 'orbis-timesheets' ) ); ?></p>
-			<h1><?php echo orbis_time( $billability_report->other_seconds ); ?></h1>
-		</div>
-	</div>
+<?php
 
-<?php endif; ?>
-
-<hr />
-
-<table class="table table-striped table-bordered panel">
-	<thead>
-		<tr>
-			<th><?php _e( 'User', 'orbis-timesheets' ); ?></th>
-			<th><?php _e( 'Contact', 'orbis-timesheets' ); ?></th>
-			<th><?php _e( 'Project', 'orbis-timesheets' ); ?></th>
-			<th><?php _e( 'Description', 'orbis-timesheets' ); ?></th>
-			<th><?php _e( 'Time', 'orbis-timesheets' ); ?></th>
-			<th><?php esc_html_e( 'Billability', 'orbis-timesheets' ); ?></th>
-			<th><?php _e( 'Total', 'orbis-timesheets' ); ?></th>
-		</tr>
-	</thead>
-	<tbody>
-		<?php $date = 0; foreach ( $result as $row ) : ?>
-
-			<?php
-			if ( $date != $row->date ) :
-				$date  = $row->date;
-				$total = 0;
-				?>
-
-				<tr>
-					<td colspan="7">
-						<h2><?php echo $row->date; ?></h2>
-					</td>
-				</tr>
-
-			<?php endif; ?>
-
-			<?php $total += $row->number_seconds; ?>
-
-			<tr>
-				<td>
-					<?php echo $row->user_name; ?>
-				</td>
-				<td>
-					<a href="<?php echo get_permalink( $row->contact_post_id ); ?>" target="_blank">
-						<?php echo $row->contact_name; ?>
-					</a>
-				</td>
-				<td>
-					<a href="<?php echo get_permalink( $row->project_post_id ); ?>" target="_blank">
-						<?php echo $row->project_name; ?>
-					</a>
-				</td>
-				<td><?php echo $row->description; ?></td>
-				<td>
-					<?php
-
-					$title = sprintf(
-						__( '%1$s billable, %2$s unbillable', 'orbis-timesheets' ),
-						orbis_time( $row->billable_seconds ),
-						orbis_time( $row->unbillable_seconds )
-					);
-
-					?>
-					<a href="#" data-bs-toggle="tooltip" title="<?php echo esc_attr( $title ); ?>">
-						<?php echo orbis_time( $row->number_seconds ); ?>
-					</a>
-				</td>
-				<td><?php echo wp_kses_post( Billability::from_value( $row->billability )->badge() ); ?></td>
-				<td><?php echo orbis_time( $total ); ?></td>
-			</tr>
-
-		<?php endforeach; ?>
-	</tbody>
-</table>
-
-<?php get_footer(); ?>
+get_footer();

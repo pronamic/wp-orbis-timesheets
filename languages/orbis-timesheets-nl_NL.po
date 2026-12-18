@@ -1,23 +1,22 @@
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: nl_NL\n"
-"Language-Team: Pronamic <info@pronamic.nl>\n"
-"Last-Translator: Remco Tolsma <info@remcotolsma.nl>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-18T09:33:01+00:00\n"
-"POT-Creation-Date: 2024-02-07T09:08:53+00:00\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Orbis Timesheets\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-timesheets\n"
+"POT-Creation-Date: 2026-12-18T09:47:23+00:00\n"
+"PO-Revision-Date: 2026-12-18T09:33:01+00:00\n"
+"Last-Translator: Remco Tolsma <info@remcotolsma.nl>\n"
+"Language-Team: Pronamic <info@pronamic.nl>\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 3.9\n"
 "X-Poedit-KeywordsList: __;_e;_x:2c,1\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 #. Plugin Name of the plugin
-#: orbis-timesheets.php:11
-#: psr-4/AdminController.php:206
+#: orbis-timesheets.php:11 psr-4/AdminController.php:206
 msgid "Orbis Timesheets"
 msgstr ""
 
@@ -28,8 +27,12 @@ msgstr "https://wp.pronamic.directory/plugins/orbis-timesheets/"
 
 #. Description of the plugin
 #: orbis-timesheets.php:13
-msgid "Time Management, Timesheet, Time Tracking solution for WordPress. Orbis Timesheets enables you to track your work time."
-msgstr "Werkregistratie oplossing voor Wordpress. Orbis werkregistraties maakt het mogelijk om je werktijd bij te houden."
+msgid ""
+"Time Management, Timesheet, Time Tracking solution for WordPress. Orbis "
+"Timesheets enables you to track your work time."
+msgstr ""
+"Werkregistratie oplossing voor Wordpress. Orbis werkregistraties maakt het "
+"mogelijk om je werktijd bij te houden."
 
 #. Author of the plugin
 #: orbis-timesheets.php:17
@@ -44,73 +47,57 @@ msgstr "https://www.pronamic.nl/"
 #: admin/page-settings.php:15
 #, php-format
 msgid "The Orbis Timesheets plugin requires an page with the shortcode %s."
-msgstr "De Orbis werkregistraties plugin vereist een pagina met de shortcode %s."
+msgstr ""
+"De Orbis werkregistraties plugin vereist een pagina met de shortcode %s."
 
 #: admin/page-timesheets.php:84
 msgid "Registered On"
 msgstr "Geregistreerd op"
 
-#: admin/page-timesheets.php:87
-#: templates/emails/user-timesheet.php:22
-#: templates/project-timesheet.php:60
-#: templates/subscription-timesheet.php:242
-#: templates/weekly-overview.php:105
-#: templates/weekly-report.php:336
+#: admin/page-timesheets.php:87 templates/emails/user-timesheet.php:22
+#: templates/project-timesheet.php:60 templates/subscription-timesheet.php:242
+#: templates/weekly-overview.php:128 templates/weekly-report.php:288
 msgid "User"
 msgstr "Gebruiker"
 
-#: admin/page-timesheets.php:90
-#: templates/timesheets_overview.php:302
+#: admin/page-timesheets.php:90 templates/timesheets_overview.php:302
 msgid "Contact/Project"
 msgstr "Contact/project"
 
-#: admin/page-timesheets.php:93
-#: templates/project-timesheet.php:61
+#: admin/page-timesheets.php:93 templates/project-timesheet.php:61
 #: templates/timesheets_overview.php:303
 #: templates/work_registration_fields.php:130
 msgid "Activity"
 msgstr "Activiteit"
 
-#: admin/page-timesheets.php:96
-#: templates/monthly-report.php:180
-#: templates/project-timesheet.php:62
-#: templates/subscription-timesheet.php:243
-#: templates/timesheets_overview.php:304
-#: templates/weekly-report.php:339
+#: admin/page-timesheets.php:96 templates/monthly-report.php:219
+#: templates/project-timesheet.php:62 templates/subscription-timesheet.php:243
+#: templates/timesheets_overview.php:304 templates/weekly-report.php:292
 #: templates/work_registration_fields.php:154
 msgid "Description"
 msgstr "Beschrijving"
 
-#: admin/page-timesheets.php:99
-#: templates/monthly-report.php:121
-#: templates/monthly-report.php:177
-#: templates/project-timesheet.php:59
+#: admin/page-timesheets.php:99 templates/monthly-report.php:168
+#: templates/monthly-report.php:216 templates/project-timesheet.php:59
 #: templates/subscription-timesheet.php:241
 #: templates/time-tracking-annual-overview.php:36
 #: templates/timesheets_overview.php:305
 msgid "Date"
 msgstr "Datum"
 
-#: admin/page-timesheets.php:102
-#: templates/contacts-top.php:98
-#: templates/monthly-report.php:181
-#: templates/project-months.php:54
-#: templates/project-timesheet.php:63
-#: templates/projects-top.php:109
+#: admin/page-timesheets.php:102 templates/contacts-top.php:98
+#: templates/monthly-report.php:220 templates/project-months.php:54
+#: templates/project-timesheet.php:63 templates/projects-top.php:109
 #: templates/subscription-timesheet.php:128
-#: templates/subscription-timesheet.php:244
-#: templates/subscriptions-top.php:116
-#: templates/timesheets_overview.php:306
-#: templates/weekly-report.php:340
+#: templates/subscription-timesheet.php:244 templates/subscriptions-top.php:116
+#: templates/timesheets_overview.php:306 templates/weekly-report.php:293
 #: templates/work_registration_fields.php:162
 msgid "Time"
 msgstr "Tijd"
 
-#: admin/page-timesheets.php:105
-#: templates/monthly-report.php:182
-#: templates/project-timesheet.php:64
-#: templates/timesheets_overview.php:307
-#: templates/weekly-report.php:341
+#: admin/page-timesheets.php:105 templates/monthly-report.php:221
+#: templates/project-timesheet.php:64 templates/timesheets_overview.php:307
+#: templates/weekly-report.php:294
 msgid "Billability"
 msgstr "Declarabiliteit"
 
@@ -122,8 +109,7 @@ msgstr "Algemene instellingen"
 msgid "Note"
 msgstr "Opmerking"
 
-#: psr-4/AdminController.php:207
-#: psr-4/TemplateController.php:78
+#: psr-4/AdminController.php:207 psr-4/TemplateController.php:78
 #: templates/emails/user-timesheet.php:16
 msgid "Timesheets"
 msgstr "Werkregistraties"
@@ -136,15 +122,12 @@ msgstr "Orbis werkregistraties instellingen"
 msgid "Settings"
 msgstr "Instellingen"
 
-#: psr-4/Billability.php:46
-#: templates/timesheets_overview.php:246
-#: templates/weekly-report.php:314
+#: psr-4/Billability.php:46 templates/timesheets_overview.php:246
 msgctxt "billability"
 msgid "Billable"
 msgstr "Declarabel"
 
 #: psr-4/Billability.php:47
-#: templates/weekly-report.php:319
 msgctxt "billability"
 msgid "Non-billable"
 msgstr "Niet-declarabel"
@@ -206,8 +189,7 @@ msgstr "Nieuwe activiteit toevoegen"
 msgid "New Activity Name"
 msgstr "Nieuwe activiteit naam"
 
-#: psr-4/Plugin.php:115
-#: psr-4/TemplateController.php:212
+#: psr-4/Plugin.php:115 psr-4/TemplateController.php:212
 msgid "Activities"
 msgstr "Activiteiten"
 
@@ -237,8 +219,7 @@ msgstr "Kon werk registratie niet toevoegen."
 msgid "timesheet"
 msgstr "werkregistratie"
 
-#: psr-4/TemplateController.php:195
-#: templates/subscription-timesheet.php:215
+#: psr-4/TemplateController.php:195 templates/subscription-timesheet.php:215
 msgid "Timesheet"
 msgstr "Timesheet"
 
@@ -262,102 +243,98 @@ msgstr "personen"
 msgid "Persons"
 msgstr "Personen"
 
-#: templates/contacts-top.php:20
-#: templates/projects-top.php:20
+#: templates/contacts-top.php:20 templates/projects-top.php:20
 #: templates/subscriptions-top.php:20
 msgid "Last week"
 msgstr "Afgelopen week"
 
-#: templates/contacts-top.php:21
-#: templates/projects-top.php:21
+#: templates/contacts-top.php:21 templates/projects-top.php:21
 #: templates/subscriptions-top.php:21
 msgid "Last month"
 msgstr "Afgelopen maand"
 
-#: templates/contacts-top.php:22
-#: templates/projects-top.php:22
+#: templates/contacts-top.php:22 templates/projects-top.php:22
 #: templates/subscriptions-top.php:22
 msgid "Last 3 months"
 msgstr "Afgelopen 3 maanden"
 
-#: templates/contacts-top.php:23
-#: templates/projects-top.php:23
+#: templates/contacts-top.php:23 templates/projects-top.php:23
 #: templates/subscriptions-top.php:23
 msgid "Last 6 months"
 msgstr "Afgelopen 6 maanden"
 
-#: templates/contacts-top.php:24
-#: templates/projects-top.php:24
+#: templates/contacts-top.php:24 templates/projects-top.php:24
 #: templates/subscriptions-top.php:24
 msgid "Last year"
 msgstr "Afgelopen jaar"
 
-#: templates/contacts-top.php:25
-#: templates/projects-top.php:25
+#: templates/contacts-top.php:25 templates/projects-top.php:25
 #: templates/subscriptions-top.php:25
 msgid "All time"
 msgstr "Altijd"
 
-#: templates/contacts-top.php:72
-#: templates/projects-top.php:82
+#: templates/contacts-top.php:72 templates/projects-top.php:82
 #: templates/subscriptions-top.php:88
 msgid "Period"
 msgstr "Periode"
 
-#: templates/contacts-top.php:89
-#: templates/monthly-report.php:150
-#: templates/projects-top.php:99
-#: templates/subscriptions-top.php:105
+#: templates/contacts-top.php:89 templates/monthly-report.php:191
+#: templates/projects-top.php:99 templates/subscriptions-top.php:105
 #: templates/time-tracking-annual-overview.php:41
-#: templates/weekly-report.php:274
+#: templates/weekly-report.php:262
 msgid "Filter"
 msgstr "Filteren"
 
-#: templates/contacts-top.php:97
-#: templates/monthly-report.php:178
-#: templates/weekly-report.php:337
-#: templates/work_registration_fields.php:81
+#: templates/contacts-top.php:97 templates/monthly-report.php:217
+#: templates/weekly-report.php:290 templates/work_registration_fields.php:81
 msgid "Contact"
 msgstr "Contact"
 
-#: templates/monthly-report.php:140
+#: templates/monthly-report.php:27
+msgid "Failed to parse date."
+msgstr "Datum kon niet worden verwerkt."
+
+#: templates/monthly-report.php:156 templates/weekly-overview.php:110
+#: templates/weekly-report.php:225
+msgid "Date navigation"
+msgstr "Datumnavigatie"
+
+#: templates/monthly-report.php:157 templates/monthly-report.php:159
+msgid "Previous month"
+msgstr "Vorige maand"
+
+#: templates/monthly-report.php:161
+msgid "This month"
+msgstr "Deze maand"
+
+#: templates/monthly-report.php:162 templates/monthly-report.php:164
+msgid "Next month"
+msgstr "Volgende maand"
+
+#: templates/monthly-report.php:177
 msgid "— Current user —"
 msgstr "— Huidige gebruiker —"
 
-#. translators: %s: Report name.
-#: templates/monthly-report.php:159
-#, php-format
-msgid "Monthly report - %1$s - %2$s - %3$s"
-msgstr "Maandrapport - %1$s - %2$s - %3$s"
+#: templates/monthly-report.php:207 templates/weekly-report.php:278
+msgid "No registrations found."
+msgstr "Geen registraties gevonden."
 
-#: templates/monthly-report.php:170
-msgid "Registrations"
-msgstr "Registraties"
-
-#: templates/monthly-report.php:179
-#: templates/projects-top.php:108
-#: templates/weekly-report.php:338
-#: templates/work_registration_fields.php:93
+#: templates/monthly-report.php:218 templates/projects-top.php:108
+#: templates/weekly-report.php:291 templates/work_registration_fields.php:93
 msgid "Project"
 msgstr "Project"
 
-#: templates/monthly-report.php:195
+#. translators: 1: Week number, 2: Start date, 3: End date.
+#: templates/monthly-report.php:234
 #, php-format
 msgid "Week %1$s: %2$s - %3$s"
 msgstr "Week %1$s: %2$s - %3$s"
 
-#: templates/monthly-report.php:235
-#, php-format
-msgid "Subtotal week %s"
-msgstr "Subtotaal week %s"
-
-#: templates/monthly-report.php:274
-#: templates/project-months.php:60
-#: templates/subscription-timesheet.php:134
-#: templates/subscription-timesheet.php:250
-#: templates/weekly-overview.php:113
-#: templates/weekly-report.php:309
-#: templates/weekly-report.php:342
+#: templates/monthly-report.php:288
+#: templates/partials/billability-summary.php:32
+#: templates/project-months.php:60 templates/subscription-timesheet.php:134
+#: templates/subscription-timesheet.php:250 templates/weekly-overview.php:138
+#: templates/weekly-overview.php:188 templates/weekly-report.php:372
 msgid "Total"
 msgstr "Totaal"
 
@@ -369,13 +346,20 @@ msgstr "Registratie toevoegen"
 msgid "Register"
 msgstr "Registreer"
 
-#: templates/project-months.php:53
-#: templates/subscription-timesheet.php:127
+#: templates/partials/billability-summary.php:47
+msgctxt "billability"
+msgid "Other"
+msgstr "Overig"
+
+#: templates/partials/billability-summary.php:58
+msgid "of the hours are billable"
+msgstr "van de uren zijn declarabel"
+
+#: templates/project-months.php:53 templates/subscription-timesheet.php:127
 msgid "Month"
 msgstr "Maand"
 
-#: templates/project-months.php:104
-#: templates/subscription-timesheet.php:170
+#: templates/project-months.php:104 templates/subscription-timesheet.php:170
 msgid "Copy HTML table"
 msgstr "HTML-tabel kopiëren"
 
@@ -383,8 +367,7 @@ msgstr "HTML-tabel kopiëren"
 msgid "There are no time registrations for this project."
 msgstr "Er zijn geen tijd registraties voor dit project."
 
-#: templates/projects-top.php:107
-#: templates/subscriptions-top.php:113
+#: templates/projects-top.php:107 templates/subscriptions-top.php:113
 msgid "Customer"
 msgstr "Klant"
 
@@ -411,8 +394,7 @@ msgstr "Abonnement"
 msgid "Edit registration"
 msgstr "Registratie bewerken"
 
-#: templates/timesheets_edit.php:23
-#: templates/timesheets_overview.php:389
+#: templates/timesheets_edit.php:23 templates/timesheets_overview.php:389
 msgid "Edit"
 msgstr "Bewerken"
 
@@ -424,11 +406,13 @@ msgstr "Annuleer"
 msgid "Week navigation"
 msgstr "Weeknavigatie"
 
-#: templates/timesheets_overview.php:212
+#: templates/timesheets_overview.php:212 templates/weekly-overview.php:111
+#: templates/weekly-overview.php:113
 msgid "Previous week"
 msgstr "Vorige week"
 
-#: templates/timesheets_overview.php:232
+#: templates/timesheets_overview.php:232 templates/weekly-overview.php:116
+#: templates/weekly-overview.php:118
 msgid "Next week"
 msgstr "Volgende week"
 
@@ -452,65 +436,38 @@ msgstr "Je werkregistratie is succesvol bijgewerkt."
 msgid "Actions"
 msgstr "Acties"
 
-#: templates/weekly-overview.php:80
-msgctxt "previous"
-msgid "<"
-msgstr "<"
+#. translators: 1: Week number, 2: Period.
+#: templates/weekly-overview.php:68 templates/weekly-report.php:87
+#, php-format
+msgid "Week %1$s · %2$s"
+msgstr "Week %1$s · %2$s"
 
-#: templates/weekly-overview.php:81
-msgctxt "next"
-msgid ">"
-msgstr ">"
-
-#: templates/weekly-overview.php:82
-#: templates/weekly-report.php:236
+#: templates/weekly-overview.php:115 templates/weekly-report.php:230
 msgid "This week"
 msgstr "Deze week"
 
-#: templates/weekly-overview.php:94
-#, php-format
-msgid "Week %s"
-msgstr "Week %s"
+#: templates/weekly-report.php:226 templates/weekly-report.php:228
+msgid "Previous period"
+msgstr "Vorige periode"
 
-#: templates/weekly-report.php:234
-msgctxt "previous"
-msgid "←"
-msgstr "←"
+#: templates/weekly-report.php:231 templates/weekly-report.php:233
+msgid "Next period"
+msgstr "Volgende periode"
 
-#: templates/weekly-report.php:235
-msgctxt "next"
-msgid "→"
-msgstr "→"
-
-#: templates/weekly-report.php:241
+#: templates/weekly-report.php:237
 msgid "Start date"
 msgstr "Startdatum"
 
-#: templates/weekly-report.php:245
+#: templates/weekly-report.php:239
 msgid "End date"
 msgstr "Einddatum"
 
-#: templates/weekly-report.php:264
+#: templates/weekly-report.php:248
 msgid "All users"
 msgstr "Alle gebruikers"
 
-#: templates/weekly-report.php:290
-#, php-format
-msgid "%s of the hours are billable"
-msgstr "%s van de uren zijn declarabel"
-
-#: templates/weekly-report.php:297
-#: templates/weekly-report.php:299
-#, php-format
-msgid "%s Complete"
-msgstr "%s voltooid"
-
-#: templates/weekly-report.php:324
-msgctxt "billability"
-msgid "Other"
-msgstr "Overig"
-
-#: templates/weekly-report.php:383
+#. translators: 1: Billable time, 2: Unbillable time.
+#: templates/weekly-report.php:354
 #, php-format
 msgid "%1$s billable, %2$s unbillable"
 msgstr "%1$s declarabel, %2$s niet-declarabel"
