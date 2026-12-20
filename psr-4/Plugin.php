@@ -57,6 +57,7 @@ final class Plugin {
 
 		$controllers = [
 			$this->registration_form,
+			new AbilitiesController( $this->entries ),
 			new BillabilityController(),
 			new CliController(),
 			new EmailController(),
