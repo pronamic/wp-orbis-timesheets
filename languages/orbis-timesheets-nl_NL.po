@@ -31,7 +31,7 @@ msgid ""
 "Time Management, Timesheet, Time Tracking solution for WordPress. Orbis "
 "Timesheets enables you to track your work time."
 msgstr ""
-"Werkregistratie oplossing voor Wordpress. Orbis werkregistraties maakt het "
+"Tijdregistratie oplossing voor Wordpress. Orbis tijdregistraties maakt het "
 "mogelijk om je werktijd bij te houden."
 
 #. Author of the plugin
@@ -48,7 +48,7 @@ msgstr "https://www.pronamic.nl/"
 #, php-format
 msgid "The Orbis Timesheets plugin requires an page with the shortcode %s."
 msgstr ""
-"De Orbis werkregistraties plugin vereist een pagina met de shortcode %s."
+"De Orbis tijdregistraties plugin vereist een pagina met de shortcode %s."
 
 #: admin/page-timesheets.php:84
 msgid "Registered On"
@@ -111,11 +111,11 @@ msgstr "Opmerking"
 #: psr-4/AdminController.php:207 psr-4/TemplateController.php:78
 #: templates/emails/user-timesheet.php:16
 msgid "Timesheets"
-msgstr "Werkregistraties"
+msgstr "Tijdregistraties"
 
 #: psr-4/AdminController.php:217
 msgid "Orbis Timesheets Settings"
-msgstr "Orbis werkregistraties instellingen"
+msgstr "Orbis tijdregistraties instellingen"
 
 #: psr-4/AdminController.php:218
 msgid "Settings"
@@ -149,24 +149,24 @@ msgstr "Ongedefinieerd"
 #: psr-4/Plugin.php:105
 msgctxt "taxonomy general name"
 msgid "Timesheets Activities"
-msgstr "Werkregistraties activiteiten"
+msgstr "Tijdregistraties activiteiten"
 
 #: psr-4/Plugin.php:106
 msgctxt "taxonomy singular name"
 msgid "Timesheets Activity"
-msgstr "Werkregistraties activiteit"
+msgstr "Tijdregistraties activiteit"
 
 #: psr-4/Plugin.php:107
 msgid "Search Timesheets Activities"
-msgstr "Zoek werkregistraties activiteiten"
+msgstr "Zoek tijdregistraties activiteiten"
 
 #: psr-4/Plugin.php:108
 msgid "All Timesheets Activities"
-msgstr "Alle werkregistraties activiteiten"
+msgstr "Alle tijdregistraties activiteiten"
 
 #: psr-4/Plugin.php:109
 msgid "Parent Timesheets Activity"
-msgstr "Bovenliggende werkregistraties activiteit"
+msgstr "Bovenliggende tijdregistraties activiteit"
 
 #: psr-4/Plugin.php:110
 msgid "Parent Activity:"
@@ -212,7 +212,7 @@ msgstr "Je moet een activiteit specificeren."
 
 #: psr-4/RegistrationForm.php:171
 msgid "Could not add timesheet entry."
-msgstr "Kon werk registratie niet toevoegen."
+msgstr "Kon tijdregistratie niet toevoegen."
 
 #: psr-4/TemplateController.php:194
 msgid "timesheet"
@@ -375,7 +375,7 @@ msgstr "Klant"
 #: templates/subscription-timesheet.php:115
 #, php-format
 msgid "Timesheet period %1$s - %2$s"
-msgstr "Werkregistraties periode %1$s - %2$s"
+msgstr "Tijdregistraties periode %1$s - %2$s"
 
 #: templates/subscription-timesheet.php:221
 msgid "There are no time registrations for this subscription."
@@ -479,11 +479,11 @@ msgstr "Vandaag"
 
 #: templates/timesheets_overview.php:269
 msgid "Your work registration was succesfully added."
-msgstr "Je werkregistratie is succesvol toegevoegd."
+msgstr "Je tijdregistratie is succesvol toegevoegd."
 
 #: templates/timesheets_overview.php:273
 msgid "Your work registration was succesfully updated."
-msgstr "Je werkregistratie is succesvol bijgewerkt."
+msgstr "Je tijdregistratie is succesvol bijgewerkt."
 
 #: templates/timesheets_overview.php:308
 msgid "Actions"
@@ -543,7 +543,7 @@ msgstr "Selecteer activiteit…"
 
 #: templates/work_registration_fields.php:156
 msgid "Work registration description"
-msgstr "Werkregistratie beschrijving"
+msgstr "Tijdregistratie beschrijving"
 
 #: templates/work_registration_fields.php:169
 msgid "hours"
