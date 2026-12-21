@@ -16,8 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <style>
 	.orbis-timesheet-table {
 		border-collapse: separate;
-		border-spacing: 3px;
-		font-size: 0.6875rem;
+		border-spacing: 5px;
 		line-height: 1;
 	}
 
@@ -40,6 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	.orbis-timesheet-month span {
 		bottom: 0;
+		font-size: 0.75rem;
 		left: 0;
 		position: absolute;
 	}
@@ -64,8 +64,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		border: 1px solid var( --bs-border-color-translucent );
 		border-radius: 3px;
 		display: block;
-		height: 14px;
-		width: 14px;
+		height: 20px;
+		width: 20px;
 	}
 
 	a.orbis-timesheet-day:hover,
