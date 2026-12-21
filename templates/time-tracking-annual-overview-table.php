@@ -48,6 +48,15 @@ $selected_key = isset( $selected ) ? $selected->format( 'Y-m-d' ) : null;
 
 				?>
 			</tr>
+			<tr>
+				<td></td>
+
+				<?php foreach ( $user->weeks as $week ) : ?>
+
+					<th scope="col" class="orbis-timesheet-week"><?php echo esc_html( ltrim( $week->date->format( 'W' ), '0' ) ); ?></th>
+
+				<?php endforeach; ?>
+			</tr>
 		</thead>
 
 		<tbody>

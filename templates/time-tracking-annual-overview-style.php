@@ -44,6 +44,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 		position: absolute;
 	}
 
+	.orbis-timesheet-table thead .orbis-timesheet-week {
+		font-size: 0.75rem;
+		text-align: center;
+	}
+
 	.orbis-timesheet-table tbody th,
 	.orbis-timesheet-table tfoot th {
 		padding-right: 0.25rem;
