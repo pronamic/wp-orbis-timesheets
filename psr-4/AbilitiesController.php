@@ -300,7 +300,7 @@ final class AbilitiesController {
 						],
 						'time'        => [
 							'type'        => 'string',
-							'description' => \__( 'Time in hours, for example "1", "1.5" or "1:30" for 1 hour and 30 minutes.', 'orbis-timesheets' ),
+							'description' => \__( 'Time in hours, for example "1", "1.5" or "1:30" for 1 hour and 30 minutes. Use "0:00" to register an entry without time, such as a break.', 'orbis-timesheets' ),
 							'minLength'   => 1,
 						],
 						'description' => [
@@ -754,7 +754,7 @@ final class AbilitiesController {
 	 * Parse time in hours, for example "1", "1.5", "1,5" or "1:30", to seconds.
 	 *
 	 * @param string $value Value.
-	 * @return int|null Seconds, null when the time is invalid or not positive.
+	 * @return int|null Seconds, null when the time is invalid or negative.
 	 */
 	private function parse_time( string $value ): ?int {
 		$value = \str_replace( ',', '.', \trim( $value ) );
@@ -764,13 +764,11 @@ final class AbilitiesController {
 		$hours   = \filter_var( $parts[0], \FILTER_VALIDATE_FLOAT );
 		$minutes = \array_key_exists( 1, $parts ) ? \filter_var( $parts[1], \FILTER_VALIDATE_FLOAT ) : 0.0;
 
-		if ( false === $hours || false === $minutes ) {
+		if ( false === $hours || false === $minutes || $hours < 0 || $minutes < 0 ) {
 			return null;
 		}
 
-		$seconds = (int) \round( $hours * 3600 + $minutes * 60 );
-
-		return $seconds > 0 ? $seconds : null;
+		return (int) \round( $hours * 3600 + $minutes * 60 );
 	}
 
 	/**
