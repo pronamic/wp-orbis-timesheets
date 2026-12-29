@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T13:08:30+00:00\n"
+"POT-Creation-Date: 2026-12-29T13:21:52+00:00\n"
 "Project-Id-Version: Orbis Timesheets 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-timesheets\n"
 "X-Domain: orbis-timesheets\n"
@@ -52,7 +52,6 @@ msgstr ""
 
 #: admin/page-timesheets.php:87
 #: psr-4/Blocks.php:81
-#: templates/emails/user-timesheet.php:22
 #: templates/project-timesheet.php:60
 #: templates/subscription-timesheet.php:242
 #: templates/weekly-overview.php:128
@@ -266,7 +265,6 @@ msgstr ""
 
 #: psr-4/AdminController.php:207
 #: psr-4/TemplateController.php:78
-#: templates/emails/user-timesheet.php:16
 msgid "Timesheets"
 msgstr ""
 
@@ -305,49 +303,49 @@ msgctxt "billability"
 msgid "Undefined"
 msgstr ""
 
-#: psr-4/Plugin.php:107
+#: psr-4/Plugin.php:106
 msgctxt "taxonomy general name"
 msgid "Timesheets Activities"
 msgstr ""
 
-#: psr-4/Plugin.php:108
+#: psr-4/Plugin.php:107
 msgctxt "taxonomy singular name"
 msgid "Timesheets Activity"
 msgstr ""
 
-#: psr-4/Plugin.php:109
+#: psr-4/Plugin.php:108
 msgid "Search Timesheets Activities"
 msgstr ""
 
-#: psr-4/Plugin.php:110
+#: psr-4/Plugin.php:109
 msgid "All Timesheets Activities"
 msgstr ""
 
-#: psr-4/Plugin.php:111
+#: psr-4/Plugin.php:110
 msgid "Parent Timesheets Activity"
 msgstr ""
 
-#: psr-4/Plugin.php:112
+#: psr-4/Plugin.php:111
 msgid "Parent Activity:"
 msgstr ""
 
-#: psr-4/Plugin.php:113
+#: psr-4/Plugin.php:112
 msgid "Edit Activity"
 msgstr ""
 
-#: psr-4/Plugin.php:114
+#: psr-4/Plugin.php:113
 msgid "Update Activity"
 msgstr ""
 
-#: psr-4/Plugin.php:115
+#: psr-4/Plugin.php:114
 msgid "Add New Activity"
 msgstr ""
 
-#: psr-4/Plugin.php:116
+#: psr-4/Plugin.php:115
 msgid "New Activity Name"
 msgstr ""
 
-#: psr-4/Plugin.php:117
+#: psr-4/Plugin.php:116
 #: psr-4/TemplateController.php:212
 msgid "Activities"
 msgstr ""

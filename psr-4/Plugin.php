@@ -61,7 +61,6 @@ final class Plugin {
 			new BillabilityController(),
 			new Blocks(),
 			new CliController(),
-			new EmailController(),
 			new RewriteController(),
 			new TemplateController(),
 		];
