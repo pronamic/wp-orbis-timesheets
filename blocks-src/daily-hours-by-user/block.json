@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "orbis-timesheets/daily-hours-by-user",
+	"title": "Daily Hours by User",
+	"description": "A table with the registered hours per day of the selected users, from the previous Monday until today.",
+	"category": "widgets",
+	"icon": "clock",
+	"textdomain": "orbis-timesheets",
+	"attributes": {
+		"userIds": {
+			"type": "array",
+			"items": {
+				"type": "integer"
+			},
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js"
+}

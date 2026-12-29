@@ -39,6 +39,8 @@
 		"@wordpress/scripts": "^37.3.0"
 	},
 	"scripts": {
-		"lint:pkg-json": "wp-scripts lint-pkg-json"
+		"build": "wp-scripts build --webpack-src-dir=blocks-src --output-path=blocks",
+		"lint:pkg-json": "wp-scripts lint-pkg-json",
+		"start": "wp-scripts start --webpack-src-dir=blocks-src --output-path=blocks"
 	}
 }

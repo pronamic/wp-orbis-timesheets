@@ -50,6 +50,7 @@
 	},
 	"scripts": {
 		"build": [
+			"npm run build",
 			"rm -rf ./build/stage-1",
 			"rm -rf ./build/orbis-timesheets",
 			"rsync --recursive --verbose --exclude-from=.distignore --exclude=/vendor/ ./ ./build/stage-1/",
@@ -57,6 +58,7 @@
 			"rsync --recursive --verbose --exclude-from=.distignore ./build/stage-1/ ./build/orbis-timesheets/",
 			"vendor/bin/wp i18n make-pot ./build/orbis-timesheets/ --slug=orbis-timesheets",
 			"vendor/bin/wp i18n make-mo ./build/orbis-timesheets/languages/",
+			"vendor/bin/wp i18n make-json ./build/orbis-timesheets/languages/",
 			"vendor/bin/wp dist-archive ./build/orbis-timesheets/ --plugin-dirname=orbis-timesheets --force"
 		],
 		"deploy": [

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T10:00:56+00:00\n"
+"POT-Creation-Date: 2026-12-29T13:08:30+00:00\n"
 "Project-Id-Version: Orbis Timesheets 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-timesheets\n"
 "X-Domain: orbis-timesheets\n"
@@ -16,6 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: orbis-timesheets.php:11
+#: psr-4/AbilitiesController.php:73
 #: psr-4/AdminController.php:206
 msgid "Orbis Timesheets"
 msgstr ""
@@ -50,6 +51,7 @@ msgid "Registered On"
 msgstr ""
 
 #: admin/page-timesheets.php:87
+#: psr-4/Blocks.php:81
 #: templates/emails/user-timesheet.php:22
 #: templates/project-timesheet.php:60
 #: templates/subscription-timesheet.php:242
@@ -112,6 +114,148 @@ msgstr ""
 msgid "Billability"
 msgstr ""
 
+#: psr-4/AbilitiesController.php:74
+msgid "Abilities for working with Orbis time registrations."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:93
+msgid "Date in Y-m-d format or a relative date in English, such as \"today\", \"yesterday\", \"monday this week\", \"sunday this week\", \"monday last week\" or \"first day of this month\". Relative dates are resolved in the timezone of the site."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:112
+msgid "Registered time as hours and minutes, for example \"1:30\"."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:153
+msgid "List activities"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:154
+msgid "Returns the activities that time can be registered on, such as development, support or meetings. Every time registration needs an activity: pick the activity that fits the work, or ask the user when that is unclear."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:187
+msgid "Search time registrations"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:188
+msgid "Searches Orbis time registrations and returns them with their date, time, description, user, project, customer and activity, plus the total time of all matching registrations. Use it to summarize the work on a project, for example for the customer, or the work of a user in a period. Examples: what a user did this week is user with date_after \"monday this week\"; what a user did this month is user with date_after \"first day of this month\"; the work on a project is project_id, found with orbis-projects/search. Combine it with orbis-tasks/search for the tasks a user completed. The output contains the current date of the site."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:196
+msgid "Search term, matched against the description of the time registration."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:200
+msgid "Limit the results to time registrations of this user: \"me\" for the current user, or a user ID, login, email address or display name."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:204
+msgid "Limit the results to time registrations on this Orbis project ID, the id in the orbis-projects/search output."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:209
+msgid "Limit the results to time registrations for this customer: the post ID of the organization or person, for example the post_id in the orbis-organizations/search output."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:214
+msgid "Limit the results to time registrations with this activity ID, from orbis-timesheets/activities."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:219
+msgid "Only return time registrations on or after this date."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:223
+msgid "Only return time registrations on or before this date."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:227
+msgid "Sort order by date."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:233
+msgid "Maximum number of time registrations to return."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:240
+msgid "Page of results to return."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:254
+msgid "Total time of all matching time registrations in seconds, on all pages."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:258
+msgid "Total time of all matching time registrations as hours and minutes, on all pages."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:284
+msgid "Register time"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:285
+msgid "Registers time on an Orbis project for the current user, for example the time spent in this conversation. Use orbis-projects/search to find the project ID and orbis-timesheets/activities for the activity ID. Write the description so the customer can understand the work, in at least two words. Only register time when the user asked for it, with the time the user gave."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:293
+msgid "Orbis project ID, the id in the orbis-projects/search output."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:298
+msgid "Activity ID, from orbis-timesheets/activities."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:303
+msgid "Time in hours, for example \"1\", \"1.5\" or \"1:30\" for 1 hour and 30 minutes. Use \"0:00\" to register an entry without time, such as a break."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:308
+msgid "Description of the work, at least two words."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:313
+msgid "Date of the work, defaults to today."
+msgstr ""
+
+#. translators: %d: Orbis project ID
+#: psr-4/AbilitiesController.php:467
+#, php-format
+msgid "Orbis project %d not found."
+msgstr ""
+
+#. translators: %d: activity ID
+#: psr-4/AbilitiesController.php:481
+#, php-format
+msgid "Activity %d not found. Use orbis-timesheets/activities for the available activities."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:491
+msgid "Invalid time: pass the time in hours, for example \"1\", \"1.5\" or \"1:30\"."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:501
+msgid "The description must contain at least two words."
+msgstr ""
+
+#. translators: %s: database error
+#: psr-4/AbilitiesController.php:530
+#, php-format
+msgid "The time registration could not be saved: %s"
+msgstr ""
+
+#. translators: %s: user search value
+#: psr-4/AbilitiesController.php:719
+#, php-format
+msgid "No unique user found for \"%s\". Use a user ID, login or email address."
+msgstr ""
+
+#. translators: 1: input name, 2: input value
+#: psr-4/AbilitiesController.php:745
+#, php-format
+msgid "Invalid date for %1$s: \"%2$s\"."
+msgstr ""
+
 #: psr-4/AdminController.php:74
 msgid "General Settings"
 msgstr ""
@@ -131,6 +275,7 @@ msgid "Orbis Timesheets Settings"
 msgstr ""
 
 #: psr-4/AdminController.php:218
+#: blocks/daily-hours-by-user/index.js:1
 msgid "Settings"
 msgstr ""
 
@@ -160,49 +305,49 @@ msgctxt "billability"
 msgid "Undefined"
 msgstr ""
 
-#: psr-4/Plugin.php:105
+#: psr-4/Plugin.php:107
 msgctxt "taxonomy general name"
 msgid "Timesheets Activities"
 msgstr ""
 
-#: psr-4/Plugin.php:106
+#: psr-4/Plugin.php:108
 msgctxt "taxonomy singular name"
 msgid "Timesheets Activity"
 msgstr ""
 
-#: psr-4/Plugin.php:107
+#: psr-4/Plugin.php:109
 msgid "Search Timesheets Activities"
 msgstr ""
 
-#: psr-4/Plugin.php:108
+#: psr-4/Plugin.php:110
 msgid "All Timesheets Activities"
 msgstr ""
 
-#: psr-4/Plugin.php:109
+#: psr-4/Plugin.php:111
 msgid "Parent Timesheets Activity"
 msgstr ""
 
-#: psr-4/Plugin.php:110
+#: psr-4/Plugin.php:112
 msgid "Parent Activity:"
 msgstr ""
 
-#: psr-4/Plugin.php:111
+#: psr-4/Plugin.php:113
 msgid "Edit Activity"
 msgstr ""
 
-#: psr-4/Plugin.php:112
+#: psr-4/Plugin.php:114
 msgid "Update Activity"
 msgstr ""
 
-#: psr-4/Plugin.php:113
+#: psr-4/Plugin.php:115
 msgid "Add New Activity"
 msgstr ""
 
-#: psr-4/Plugin.php:114
+#: psr-4/Plugin.php:116
 msgid "New Activity Name"
 msgstr ""
 
-#: psr-4/Plugin.php:115
+#: psr-4/Plugin.php:117
 #: psr-4/TemplateController.php:212
 msgid "Activities"
 msgstr ""
@@ -429,13 +574,13 @@ msgstr ""
 msgid "Subscription"
 msgstr ""
 
-#: templates/time-tracking-annual-overview-table.php:90
+#: templates/time-tracking-annual-overview-table.php:99
 #: templates/time-tracking-annual-overview.php:64
 msgid "Holiday"
 msgstr ""
 
 #. translators: 1: Week number, 2: Registered time, 3: Scheduled time.
-#: templates/time-tracking-annual-overview-table.php:127
+#: templates/time-tracking-annual-overview-table.php:136
 #, php-format
 msgid "Week %1$s · %2$s / %3$s"
 msgstr ""
@@ -597,4 +742,26 @@ msgstr ""
 
 #: templates/work_registration_fields.php:177
 msgid "minutes"
+msgstr ""
+
+#: blocks/daily-hours-by-user/index.js:1
+msgid "Users"
+msgstr ""
+
+#: blocks/daily-hours-by-user/index.js:1
+msgid "Daily Hours by User"
+msgstr ""
+
+#: blocks/daily-hours-by-user/index.js:1
+msgid "Select one or more users in the block settings."
+msgstr ""
+
+#: blocks/daily-hours-by-user/block.json
+msgctxt "block title"
+msgid "Daily Hours by User"
+msgstr ""
+
+#: blocks/daily-hours-by-user/block.json
+msgctxt "block description"
+msgid "A table with the registered hours per day of the selected users, from the previous Monday until today."
 msgstr ""

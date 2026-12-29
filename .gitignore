@@ -3,6 +3,9 @@
 # Build
 /build/
 
+# Blocks
+/blocks/
+
 # Node
 /node_modules/
 

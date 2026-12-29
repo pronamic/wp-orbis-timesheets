@@ -59,6 +59,7 @@ final class Plugin {
 			$this->registration_form,
 			new AbilitiesController( $this->entries ),
 			new BillabilityController(),
+			new Blocks(),
 			new CliController(),
 			new EmailController(),
 			new RewriteController(),

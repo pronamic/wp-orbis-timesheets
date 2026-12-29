@@ -13,3 +13,4 @@
 /rector.php         export-ignore
 /phpstan.neon.dist   export-ignore
 /.phpstan/           export-ignore
+/blocks-src/         export-ignore

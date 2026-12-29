@@ -36,6 +36,7 @@ psalm.xml
 
 /vendor/bin/
 
+/blocks-src/
 /build/
 /deploy/
 /node_modules/
